@@ -1,0 +1,56 @@
+text,label,category
+' HAVING 1=1 --,1,sqli
+&& echo $HOME,1,command_injection
+<script>prompt(1)</script>,1,xss
+%27%20UNION%20ALL%20SELECT%20NULL--,1,sqli
+<svg><a><animate attributeName=href values=javascript:alert(1) /><text>Click</text></a></svg>,1,xss
+; id -u,1,command_injection
+"POST /api/register {""name"":""Arun"",""email"":""arun@example.com""}",0,normal
+..%5c..%5c..%5cwindows%5csystem.ini,1,path_traversal
+GET /images?format=jpg HTTP/1.1,0,normal
+/%u000aSet-Cookie:crlf=injection/%0d%0aLocation:https://example.com,1,crlf
+../../../../etc/hostname,1,path_traversal
+/%250aSet-Cookie:crlf=injection,1,crlf
+GET /reports?year=2026&month=11 HTTP/1.1,0,normal
+%3Csvg%20onload%3Dalert(1)%3E,1,xss
+"POST /api/logout {""session"":""valid-session""}",0,normal
+"<base href=""javascript:alert(1)//"">",1,xss
+../../../../usr/local/etc/passwd,1,path_traversal
+"POST /api/subscribe {""email"":""user@example.com""}",0,normal
+POST /search query=database+management,0,normal
+../../var/log/system.log,1,path_traversal
+1' ORDER BY 2--,1,sqli
+GET /products?category=books&page=2 HTTP/1.1,0,normal
+"POST /api/search {""query"":""laptop"",""page"":1}",0,normal
+""" OR 1=1 --",1,sqli
+"PATCH /api/settings {""theme"":""light""}",0,normal
+"<form action=""javascript:alert(1)""><input type=submit></form>",1,xss
+../../app/config/secrets.yml,1,path_traversal
+%3B%20date,1,command_injection
+<video autoplay oncanplay=alert(1)>,1,xss
+; echo $PATH,1,command_injection
+&& cat /etc/hosts,1,command_injection
+%2e%2e%2f%2e%2e%2f%2e%2e%2f,1,path_traversal
+"POST /api/users {""name"":""Priya"",""email"":""priya@example.com""}",0,normal
+GET /home HTTP/1.1,0,normal
+; id -g,1,command_injection
+GET /products?search=phone&min_price=5000&max_price=20000 HTTP/1.1,0,normal
+/%0d%0aX-Injected:yes,1,crlf
+' OR '1'='1,1,sqli
+$(date),1,command_injection
+' OR 1=1 /*,1,sqli
+' AND SLEEP(5) --,1,sqli
+; ping -c 1 example.com,1,command_injection
+../../../home/user/.ssh/id_rsa,1,path_traversal
+/etc/passwd,1,path_traversal
+1 AND SLEEP(5),1,sqli
+GET /api/comments?post_id=25 HTTP/1.1,0,normal
+"POST /api/profile {""user_id"":102}",0,normal
+GET /students?semester=7 HTTP/1.1,0,normal
+"POST /api/login {""username"":""student1"",""password"":""sample123""}",0,normal
+%27%20OR%201%3D1%20--,1,sqli
+<marquee onstart=alert(1)>,1,xss
+; echo test,1,command_injection
+%252e%252e%252fetc%252fpasswd,1,path_traversal
+POST /login username=balayogesh&password=example123,0,normal
+<audio autoplay oncanplay=alert(1)>,1,xss

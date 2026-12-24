@@ -1,0 +1,10 @@
+%0d%0aSet-Cookie:%20admin=true
+%0aLocation:%20https://example.org
+%0d%0aX-Test:%20injected
+%0d%0aContent-Type:%20text/html
+%0d%0aSet-Cookie:%20session=attacker
+%0aX-Forwarded-For:%20127.0.0.1
+%0d%0aX-Custom-Header:%20test
+%0d%0aLocation:%20/login
+%0d%0aSet-Cookie:%20role=admin
+%0d%0aX-Debug:%20enabled

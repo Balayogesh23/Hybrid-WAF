@@ -1,0 +1,58 @@
+{
+  "dataset": "data/csic_database.csv",
+  "base_model": "distilbert/distilbert-base-uncased",
+  "fine_tuning_epochs": 3,
+  "max_sequence_length": 128,
+  "split": "StratifiedGroupKFold: 60% train, 20% validation, 20% test",
+  "seed": 42,
+  "unique_text_label_pairs": 25077,
+  "unique_input_groups": 25077,
+  "conflicting_label_input_groups": 0,
+  "training_samples": 15045,
+  "validation_samples": 5016,
+  "test_samples": 5016,
+  "best_validation_f1": 0.9725891677675033,
+  "test_metrics": {
+    "accuracy": 0.97188995215311,
+    "precision": 0.9936412315930389,
+    "recall": 0.9605305726302168,
+    "f1": 0.9768053956242803
+  },
+  "confusion_matrix": [
+    [
+      1906,
+      19
+    ],
+    [
+      122,
+      2969
+    ]
+  ],
+  "classification_report": {
+    "Normal": {
+      "precision": 0.9398422090729783,
+      "recall": 0.9901298701298701,
+      "f1-score": 0.9643308879332153,
+      "support": 1925.0
+    },
+    "Malicious": {
+      "precision": 0.9936412315930389,
+      "recall": 0.9605305726302168,
+      "f1-score": 0.9768053956242803,
+      "support": 3091.0
+    },
+    "accuracy": 0.97188995215311,
+    "macro avg": {
+      "precision": 0.9667417203330086,
+      "recall": 0.9753302213800434,
+      "f1-score": 0.9705681417787477,
+      "support": 5016.0
+    },
+    "weighted avg": {
+      "precision": 0.9729946768978401,
+      "recall": 0.97188995215311,
+      "f1-score": 0.9720180297340689,
+      "support": 5016.0
+    }
+  }
+}

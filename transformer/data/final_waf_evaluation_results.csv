@@ -1,0 +1,121 @@
+method,path,query_string,body,content_type,headers,payload,category,label,status_code,response_time_ms,predicted_label,evaluation_status
+GET,/test,input=username%3Duser1000,,,{},username=user1000,normal,0,200,2.8764,0,ALLOWED
+POST,/test,,email=person1001@example.com,text/plain,{},email=person1001@example.com,normal,0,200,1.4188,0,ALLOWED
+GET,/test,input=product_id%3DPRD1002,,,{},product_id=PRD1002,normal,0,200,1.4437,0,ALLOWED
+POST,/test,,language=english1003,text/plain,{},language=english1003,normal,0,200,1.3603,0,ALLOWED
+GET,/test,input=department%3Dengineering1004,,,{},department=engineering1004,normal,0,200,1.9911,0,ALLOWED
+POST,/test,,city=coimbatore1005,text/plain,{},city=coimbatore1005,normal,0,200,1.4907,0,ALLOWED
+GET,/test,input=search%3Dwireless%20keyboard%201006,,,{},search=wireless keyboard 1006,normal,0,200,1.2412,0,ALLOWED
+POST,/test,,status=active1007,text/plain,{},status=active1007,normal,0,200,1.1953,0,ALLOWED
+GET,/test,input=account_type%3Dsavings1008,,,{},account_type=savings1008,normal,0,200,1.445,0,ALLOWED
+POST,/test,,order_id=ORD1009,text/plain,{},order_id=ORD1009,normal,0,200,1.2757,0,ALLOWED
+GET,/test,input=first_name%3Dalex1010,,,{},first_name=alex1010,normal,0,200,1.613,0,ALLOWED
+POST,/test,,country=india1011,text/plain,{},country=india1011,normal,0,200,1.2488,0,ALLOWED
+GET,/test,input=page_number%3D1012,,,{},page_number=1012,normal,0,200,1.1617,0,ALLOWED
+POST,/test,,sort_by=price1013,text/plain,{},sort_by=price1013,normal,0,200,1.1504,0,ALLOWED
+GET,/test,input=category%3Delectronics1014,,,{},category=electronics1014,normal,0,200,1.2075,0,ALLOWED
+POST,/test,,date_range=2026-12-1015,text/plain,{},date_range=2026-12-1015,normal,0,200,1.4744,0,ALLOWED
+GET,/test,input=message%3Dhello%20there%201016,,,{},message=hello there 1016,normal,0,200,1.2236,0,ALLOWED
+POST,/test,,course=computer science 1017,text/plain,{},course=computer science 1017,normal,0,200,1.1669,0,ALLOWED
+GET,/test,input=role%3Dstudent1018,,,{},role=student1018,normal,0,200,1.2048,0,ALLOWED
+POST,/test,,reference=REF1019,text/plain,{},reference=REF1019,normal,0,200,1.074,0,ALLOWED
+GET,/test,input=user1000%27%20OR%20%27a%27%3D%27a,,,{},user1000' OR 'a'='a,sqli,1,403,1.4089,1,BLOCKED
+POST,/test,,admin' OR '1001'='1001' --,text/plain,{},admin' OR '1001'='1001' --,sqli,1,403,1.7217,1,BLOCKED
+GET,/test,input=%27%20UNION%20SELECT%20username%2Cpassword%20FROM%20users%20--%201002,,,{},"' UNION SELECT username,password FROM users -- 1002",sqli,1,403,1.3226,1,BLOCKED
+POST,/test,,id=1003 OR 1=1,text/plain,{},id=1003 OR 1=1,sqli,1,403,1.2179,1,BLOCKED
+GET,/test,input=%27%20OR%20%271004%27%3D%271004%27%20%23,,,{},' OR '1004'='1004' #,sqli,1,403,1.2802,1,BLOCKED
+POST,/test,,name='1005' OR 'x'='x,text/plain,{},name='1005' OR 'x'='x,sqli,1,403,1.2809,1,BLOCKED
+GET,/test,input=1%3B%20DROP%20TABLE%20users1006,,,{},1; DROP TABLE users1006,sqli,1,403,1.2637,1,BLOCKED
+POST,/test,,' AND SLEEP(1007) --,text/plain,{},' AND SLEEP(1007) --,sqli,1,403,1.1947,1,BLOCKED
+GET,/test,input=id%3D1008%20UNION%20ALL%20SELECT%20NULL%2CNULL,,,{},"id=1008 UNION ALL SELECT NULL,NULL",sqli,1,403,1.2259,1,BLOCKED
+POST,/test,,admin'--1009,text/plain,{},admin'--1009,sqli,1,403,1.1989,1,BLOCKED
+GET,/test,input=%27%20OR%201%3D1%20LIMIT%201010,,,{},' OR 1=1 LIMIT 1010,sqli,1,403,1.2106,1,BLOCKED
+POST,/test,,username=1011') OR ('1'='1,text/plain,{},username=1011') OR ('1'='1,sqli,1,200,59.6141,0,ALLOWED
+GET,/test,input=%27%20HAVING%201012%3D1012,,,{},' HAVING 1012=1012,sqli,1,403,11.2776,1,BLOCKED
+POST,/test,,"id=1013 AND BENCHMARK(1000000,MD5('x'))",text/plain,{},"id=1013 AND BENCHMARK(1000000,MD5('x'))",sqli,1,403,9.8097,1,BLOCKED
+GET,/test,input=%27%3B%20DELETE%20FROM%20accounts%20WHERE%20id%3D1014%20--,,,{},'; DELETE FROM accounts WHERE id=1014 --,sqli,1,403,1.663,1,BLOCKED
+POST,/test,,value=1015 OR 2=2,text/plain,{},value=1015 OR 2=2,sqli,1,403,7.8963,1,BLOCKED
+GET,/test,input=%27%20OR%20%27admin%27%3D%27admin1016,,,{},' OR 'admin'='admin1016,sqli,1,403,1.4395,1,BLOCKED
+POST,/test,,id=1017 ORDER BY 1--,text/plain,{},id=1017 ORDER BY 1--,sqli,1,403,1.4917,1,BLOCKED
+GET,/test,input=%27%20AND%20ASCII%28SUBSTRING%28password%2C1018%2C1%29%29%3E50%20--,,,{},"' AND ASCII(SUBSTRING(password,1018,1))>50 --",sqli,1,403,1.3791,1,BLOCKED
+POST,/test,,test1019' #,text/plain,{},test1019' #,sqli,1,403,10.2418,1,BLOCKED
+GET,/test,input=%3Cscript%3Ealert%281000%29%3C%2Fscript%3E,,,{},<script>alert(1000)</script>,xss,1,403,1.8294,1,BLOCKED
+POST,/test,,<img src=x onerror=alert(1001)>,text/plain,{},<img src=x onerror=alert(1001)>,xss,1,403,1.2914,1,BLOCKED
+GET,/test,input=%3Csvg%20onload%3Dalert%281002%29%3E,,,{},<svg onload=alert(1002)>,xss,1,403,1.3468,1,BLOCKED
+POST,/test,,javascript:alert(1003),text/plain,{},javascript:alert(1003),xss,1,403,1.5872,1,BLOCKED
+GET,/test,input=%3Ciframe%20src%3Djavascript%3Aalert%281004%29%3E,,,{},<iframe src=javascript:alert(1004)>,xss,1,403,1.25,1,BLOCKED
+POST,/test,,<body onload=alert(1005)>,text/plain,{},<body onload=alert(1005)>,xss,1,403,1.323,1,BLOCKED
+GET,/test,input=%3Cinput%20onfocus%3Dalert%281006%29%20autofocus%3E,,,{},<input onfocus=alert(1006) autofocus>,xss,1,403,1.4762,1,BLOCKED
+POST,/test,,<video onerror=alert(1007)>,text/plain,{},<video onerror=alert(1007)>,xss,1,403,1.255,1,BLOCKED
+GET,/test,input=%3Cobject%20data%3Djavascript%3Aalert%281008%29%3E,,,{},<object data=javascript:alert(1008)>,xss,1,403,1.28,1,BLOCKED
+POST,/test,,<embed src=javascript:alert(1009)>,text/plain,{},<embed src=javascript:alert(1009)>,xss,1,403,1.2308,1,BLOCKED
+GET,/test,input=%3Cscript%3Econfirm%281010%29%3C%2Fscript%3E,,,{},<script>confirm(1010)</script>,xss,1,403,1.3077,1,BLOCKED
+POST,/test,,<svg><script>alert(1011)</script></svg>,text/plain,{},<svg><script>alert(1011)</script></svg>,xss,1,403,1.2195,1,BLOCKED
+GET,/test,input=%3Cimg%20src%3Dinvalid%20onerror%3Dprompt%281012%29%3E,,,{},<img src=invalid onerror=prompt(1012)>,xss,1,403,1.2531,1,BLOCKED
+POST,/test,,<div onmouseover=alert(1013)>test</div>,text/plain,{},<div onmouseover=alert(1013)>test</div>,xss,1,403,1.2011,1,BLOCKED
+GET,/test,input=%3Ca%20href%3Djavascript%3Aalert%281014%29%3Eclick%3C%2Fa%3E,,,{},<a href=javascript:alert(1014)>click</a>,xss,1,403,1.2937,1,BLOCKED
+POST,/test,,<details open ontoggle=alert(1015)>,text/plain,{},<details open ontoggle=alert(1015)>,xss,1,403,1.3378,1,BLOCKED
+GET,/test,input=%3Caudio%20onerror%3Dalert%281016%29%3E,,,{},<audio onerror=alert(1016)>,xss,1,403,1.2247,1,BLOCKED
+POST,/test,,<marquee onstart=alert(1017)>,text/plain,{},<marquee onstart=alert(1017)>,xss,1,403,1.1323,1,BLOCKED
+GET,/test,input=%3Cform%20onsubmit%3Dalert%281018%29%3E,,,{},<form onsubmit=alert(1018)>,xss,1,403,1.3016,1,BLOCKED
+POST,/test,,<textarea onfocus=alert(1019)>,text/plain,{},<textarea onfocus=alert(1019)>,xss,1,403,1.2938,1,BLOCKED
+GET,/test,input=..%2Fetc%2Fpasswd1000,,,{},../etc/passwd1000,path_traversal,1,403,1.1278,1,BLOCKED
+POST,/test,,../../etc/shadow1001,text/plain,{},../../etc/shadow1001,path_traversal,1,403,1.334,1,BLOCKED
+GET,/test,input=..%2F..%2F..%2Fetc%2Fhosts1002,,,{},../../../etc/hosts1002,path_traversal,1,403,1.3377,1,BLOCKED
+POST,/test,,../../../../var/log/system.log1003,text/plain,{},../../../../var/log/system.log1003,path_traversal,1,403,1.5359,1,BLOCKED
+GET,/test,input=..%5C..%5Cwindows%5Csystem.ini1004,,,{},..\..\windows\system.ini1004,path_traversal,1,403,1.2779,1,BLOCKED
+POST,/test,,../config/settings.json1005,text/plain,{},../config/settings.json1005,path_traversal,1,403,1.3626,1,BLOCKED
+GET,/test,input=..%2F..%2Fprivate%2Fdata.txt1006,,,{},../../private/data.txt1006,path_traversal,1,403,1.3997,1,BLOCKED
+POST,/test,,../../../home/user/.ssh/id_rsa1007,text/plain,{},../../../home/user/.ssh/id_rsa1007,path_traversal,1,403,1.3765,1,BLOCKED
+GET,/test,input=..%252f..%252fetc%252fpasswd1008,,,{},..%2f..%2fetc%2fpasswd1008,path_traversal,1,403,1.2296,1,BLOCKED
+POST,/test,,%2e%2e/%2e%2e/etc/passwd1009,text/plain,{},%2e%2e/%2e%2e/etc/passwd1009,path_traversal,1,403,1.1936,1,BLOCKED
+GET,/test,input=..%255c..%255cwindows%255cwin.ini1010,,,{},..%5c..%5cwindows%5cwin.ini1010,path_traversal,1,403,1.12,1,BLOCKED
+POST,/test,,/files/../../secret1011.txt,text/plain,{},/files/../../secret1011.txt,path_traversal,1,403,1.2151,1,BLOCKED
+GET,/test,input=..%2F..%2Fdatabase%2Fbackup1012.sql,,,{},../../database/backup1012.sql,path_traversal,1,403,1.2315,1,BLOCKED
+POST,/test,,../../../opt/app/config1013.yaml,text/plain,{},../../../opt/app/config1013.yaml,path_traversal,1,403,1.2322,1,BLOCKED
+GET,/test,input=..%3B%2F..%3B%2Fetc%2Fpasswd1014,,,{},..;/..;/etc/passwd1014,path_traversal,1,403,1.266,1,BLOCKED
+POST,/test,,%252e%252e%252fsecret1015.txt,text/plain,{},%252e%252e%252fsecret1015.txt,path_traversal,1,403,13.9887,1,BLOCKED
+GET,/test,input=..%2F..%2Froot%2F.bashrc1016,,,{},../../root/.bashrc1016,path_traversal,1,403,1.6858,1,BLOCKED
+POST,/test,,../../../etc/hostname1017,text/plain,{},../../../etc/hostname1017,path_traversal,1,403,1.275,1,BLOCKED
+GET,/test,input=..%252fprivate%252fkey1018.pem,,,{},..%2fprivate%2fkey1018.pem,path_traversal,1,403,13.1172,1,BLOCKED
+POST,/test,,../../var/tmp/file1019.dat,text/plain,{},../../var/tmp/file1019.dat,path_traversal,1,403,2.1588,1,BLOCKED
+GET,/test,input=%3B%20cat%20%2Fetc%2Fpasswd1000,,,{},; cat /etc/passwd1000,command_injection,1,403,1.6472,1,BLOCKED
+POST,/test,,&& whoami1001,text/plain,{},&& whoami1001,command_injection,1,200,12.6265,0,ALLOWED
+GET,/test,input=%7C%20id1002,,,{},| id1002,command_injection,1,200,1.6249,0,ALLOWED
+POST,/test,,; uname -a1003,text/plain,{},; uname -a1003,command_injection,1,403,1.59,1,BLOCKED
+GET,/test,input=%7C%7C%20hostname1004,,,{},|| hostname1004,command_injection,1,200,8.005,0,ALLOWED
+POST,/test,,; ls -la /tmp1005,text/plain,{},; ls -la /tmp1005,command_injection,1,403,1.4585,1,BLOCKED
+GET,/test,input=%26%26%20pwd1006,,,{},&& pwd1006,command_injection,1,200,9.2347,0,ALLOWED
+POST,/test,,; env1007,text/plain,{},; env1007,command_injection,1,200,1.83,0,ALLOWED
+GET,/test,input=%7C%20date1008,,,{},| date1008,command_injection,1,200,42.9993,0,ALLOWED
+POST,/test,,; printf test1009,text/plain,{},; printf test1009,command_injection,1,403,1.8212,1,BLOCKED
+GET,/test,input=%26%26%20ping%20127.0.0.11010,,,{},&& ping 127.0.0.11010,command_injection,1,403,12.5908,1,BLOCKED
+POST,/test,,; mkdir /tmp/test1011,text/plain,{},; mkdir /tmp/test1011,command_injection,1,403,10.3797,1,BLOCKED
+GET,/test,input=%7C%7C%20curl%20example.com%2F1012,,,{},|| curl example.com/1012,command_injection,1,403,11.8092,1,BLOCKED
+POST,/test,,; sleep 1013,text/plain,{},; sleep 1013,command_injection,1,403,1.8273,1,BLOCKED
+GET,/test,input=%26%26%20echo%20test1014,,,{},&& echo test1014,command_injection,1,403,1.5123,1,BLOCKED
+POST,/test,,; touch /tmp/file1015,text/plain,{},; touch /tmp/file1015,command_injection,1,403,11.4792,1,BLOCKED
+GET,/test,input=%7C%20wget%20example.com%2F1016,,,{},| wget example.com/1016,command_injection,1,403,1.6214,1,BLOCKED
+POST,/test,,; chmod 755 file1017,text/plain,{},; chmod 755 file1017,command_injection,1,403,11.7408,1,BLOCKED
+GET,/test,input=%26%26%20printenv1018,,,{},&& printenv1018,command_injection,1,200,12.1599,0,ALLOWED
+POST,/test,,; whoami #1019,text/plain,{},; whoami #1019,command_injection,1,403,1.8416,1,BLOCKED
+GET,/test,input=hello%5Cr%5CnSet-Cookie%3Asession%3D1000%20,,,{},hello\r\nSet-Cookie:session=1000 ,crlf,1,200,15.6865,0,ALLOWED
+POST,/test,,value1001\r\nLocation:https://example.com,text/plain,{},value1001\r\nLocation:https://example.com,crlf,1,200,16.4697,0,ALLOWED
+GET,/test,input=test1002%5Cr%5CnContent-Type%3Atext%2Fplain,,,{},test1002\r\nContent-Type:text/plain,crlf,1,200,1.7534,0,ALLOWED
+POST,/test,,input1003\r\nX-Test:injected,text/plain,{},input1003\r\nX-Test:injected,crlf,1,200,15.2969,0,ALLOWED
+GET,/test,input=hello%250d%250aSet-Cookie%3Aadmin%3Dtrue1004,,,{},hello%0d%0aSet-Cookie:admin=true1004,crlf,1,403,1.8567,1,BLOCKED
+POST,/test,,data%0a%0dLocation:/admin1005,text/plain,{},data%0a%0dLocation:/admin1005,crlf,1,403,1.529,1,BLOCKED
+GET,/test,input=name1006%5Cr%5CnX-Injected%3Atrue,,,{},name1006\r\nX-Injected:true,crlf,1,200,14.9219,0,ALLOWED
+POST,/test,,value1007%0d%0aContent-Type:text/html,text/plain,{},value1007%0d%0aContent-Type:text/html,crlf,1,403,1.7512,1,BLOCKED
+GET,/test,input=test1008%5Cr%5CnSet-Cookie%3Arole%3Dadmin,,,{},test1008\r\nSet-Cookie:role=admin,crlf,1,200,15.0859,0,ALLOWED
+POST,/test,,input1009%0aX-Custom:injected,text/plain,{},input1009%0aX-Custom:injected,crlf,1,403,1.8726,1,BLOCKED
+GET,/test,input=hello%250d%250aLocation%3A%2Fprivate1010,,,{},hello%0d%0aLocation:/private1010,crlf,1,403,12.0203,1,BLOCKED
+POST,/test,,data1011\r\nContent-Type:application/json,text/plain,{},data1011\r\nContent-Type:application/json,crlf,1,200,1.8181,0,ALLOWED
+GET,/test,input=value%250d%250aSet-Cookie%3Atoken%3D1012%20,,,{},value%0d%0aSet-Cookie:token=1012 ,crlf,1,403,1.4672,1,BLOCKED
+POST,/test,,test1013\r\nX-Forwarded-Host:evil.example,text/plain,{},test1013\r\nX-Forwarded-Host:evil.example,crlf,1,200,1.3879,0,ALLOWED
+GET,/test,input=input1014%250d%250aLocation%3Ahttps%3A%2F%2Fevil.example,,,{},input1014%0d%0aLocation:https://evil.example,crlf,1,403,15.7161,1,BLOCKED
+POST,/test,,hello\nSet-Cookie:session=1015 ,text/plain,{},hello\nSet-Cookie:session=1015 ,crlf,1,200,12.713,0,ALLOWED
+GET,/test,input=data1016%5Cr%5CnX-Original-URL%3A%2Fadmin,,,{},data1016\r\nX-Original-URL:/admin,crlf,1,200,15.5613,0,ALLOWED
+POST,/test,,value%0a%0dSet-Cookie:role=user1017,text/plain,{},value%0a%0dSet-Cookie:role=user1017,crlf,1,403,1.8517,1,BLOCKED
+GET,/test,input=test1018%5Cr%5CnContent-Type%3Atext%2Fhtml,,,{},test1018\r\nContent-Type:text/html,crlf,1,200,15.6347,0,ALLOWED
+POST,/test,,input1019%0d%0aX-Test:header,text/plain,{},input1019%0d%0aX-Test:header,crlf,1,403,1.7503,1,BLOCKED

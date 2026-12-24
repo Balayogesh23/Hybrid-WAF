@@ -1,0 +1,10 @@
+GET /reports?period=quarterly&format=csv HTTP/1.1
+GET /products?category=books HTTP/1.1
+GET /search?q=wireless+keyboard HTTP/1.1
+GET /profile?user_id=245 HTTP/1.1
+GET /orders?status=delivered HTTP/1.1
+GET /support/tickets?priority=low HTTP/1.1
+GET /api/items?page=3 HTTP/1.1
+POST /contact name=Arun&message=Hello
+POST /register username=student42&email=student42@example.com
+POST /feedback rating=5&comment=Excellent+service

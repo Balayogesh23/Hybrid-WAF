@@ -1,0 +1,161 @@
+category,method,payload,actual_label,predicted_label,status_code,response_time_ms,error
+normal,GET,username=alice&evaluation=dev01,0,0,200,4.988,
+normal,POST,category=electronics&evaluation=dev02,0,0,200,1.869,
+normal,GET,country=india&evaluation=dev03,0,0,200,1.525,
+normal,POST,language=english&evaluation=dev04,0,0,200,1.798,
+normal,GET,role=student&evaluation=dev05,0,0,200,1.393,
+normal,POST,product=mobile&evaluation=dev06,0,0,200,1.448,
+normal,GET,search=laptop&evaluation=dev07,0,0,200,1.357,
+normal,POST,page=home&evaluation=dev08,0,0,200,1.497,
+normal,GET,sort=ascending&evaluation=dev09,0,0,200,1.33,
+normal,POST,status=active&evaluation=dev10,0,0,200,1.304,
+normal,GET,city=coimbatore&evaluation=dev11,0,0,200,1.223,
+normal,POST,department=information technology&evaluation=dev12,0,0,200,1.323,
+normal,GET,color=blue&evaluation=dev13,0,0,200,1.223,
+normal,POST,quantity=5&evaluation=dev14,0,0,200,1.3,
+normal,GET,payment=online&evaluation=dev15,0,0,200,1.68,
+normal,POST,account=regular&evaluation=dev16,0,0,200,1.653,
+normal,GET,keyword=database&evaluation=dev17,0,0,200,1.19,
+normal,POST,filter=recent&evaluation=dev18,0,0,200,1.262,
+normal,GET,course=engineering&evaluation=dev19,0,0,200,1.321,
+normal,POST,message=hello world&evaluation=dev20,0,0,200,1.338,
+sqli,GET,' OR 'a'='a /* dev01 */,1,1,403,1.326,
+sqli,POST,' AND 'b'='b /* dev02 */,1,1,403,1.316,
+sqli,GET,admin'-- /* dev03 */,1,1,403,1.388,
+sqli,POST,' UNION SELECT email FROM customers-- /* dev04 */,1,1,403,1.388,
+sqli,GET,1' ORDER BY 3-- /* dev05 */,1,1,403,1.182,
+sqli,POST,' OR 2=2# /* dev06 */,1,1,403,1.805,
+sqli,GET,10 AND SLEEP(4) /* dev07 */,1,1,403,1.436,
+sqli,POST,1; DELETE FROM accounts /* dev08 */,1,1,403,1.329,
+sqli,GET,' HAVING 2=2-- /* dev09 */,1,1,403,1.138,
+sqli,POST,guest' OR 'x'='x /* dev10 */,1,1,403,1.351,
+sqli,GET,5 UNION ALL SELECT name FROM products /* dev11 */,1,1,403,1.338,
+sqli,POST,'; UPDATE users SET role='admin'-- /* dev12 */,1,1,403,1.276,
+sqli,GET,"1 AND BENCHMARK(1000000,SHA1(1)) /* dev13 */",1,1,403,116.514,
+sqli,POST,' OR 7=7-- /* dev14 */,1,1,403,1.707,
+sqli,GET,"2' AND ASCII(SUBSTRING(user(),1,1))>64-- /* dev15 */",1,1,403,1.48,
+sqli,POST,1 WAITFOR DELAY '0:0:4' /* dev16 */,1,1,403,1.407,
+sqli,GET,' OR username IS NOT NULL-- /* dev17 */,1,1,403,1.336,
+sqli,POST,4; DROP TABLE sessions /* dev18 */,1,1,403,1.305,
+sqli,GET,"' UNION SELECT NULL,NULL-- /* dev19 */",1,1,403,1.315,
+sqli,POST,1' AND 9=9# /* dev20 */,1,1,403,1.357,
+xss,GET,<script>alert(101)</script><!-- dev01 -->,1,1,403,1.323,
+xss,POST,<img src=x onerror=alert(102)><!-- dev02 -->,1,1,403,1.35,
+xss,GET,<svg onload=alert(103)><!-- dev03 -->,1,1,403,1.371,
+xss,POST,<body onload=alert(104)><!-- dev04 -->,1,1,403,1.403,
+xss,GET,<iframe src=javascript:alert(105)><!-- dev05 -->,1,1,403,1.563,
+xss,POST,<div onmouseover=alert(106)>test</div><!-- dev06 -->,1,1,403,1.26,
+xss,GET,<input onfocus=alert(107) autofocus><!-- dev07 -->,1,1,403,1.237,
+xss,POST,<object data=javascript:alert(108)><!-- dev08 -->,1,1,403,1.416,
+xss,GET,<embed src=javascript:alert(109)><!-- dev09 -->,1,1,403,1.311,
+xss,POST,<video onerror=alert(110)><!-- dev10 -->,1,1,403,1.347,
+xss,GET,<details open ontoggle=alert(111)><!-- dev11 -->,1,1,403,1.344,
+xss,POST,<marquee onstart=alert(112)><!-- dev12 -->,1,1,403,1.347,
+xss,GET,<a href=javascript:alert(113)>click</a><!-- dev13 -->,1,1,403,1.221,
+xss,POST,<button onclick=alert(114)>click</button><!-- dev14 -->,1,1,403,1.206,
+xss,GET,<textarea onfocus=alert(115)><!-- dev15 -->,1,1,403,1.24,
+xss,POST,<select onfocus=alert(116)><!-- dev16 -->,1,1,403,1.301,
+xss,GET,<form onsubmit=alert(117)><!-- dev17 -->,1,1,403,1.386,
+xss,POST,<svg><script>alert(118)</script></svg><!-- dev18 -->,1,1,403,1.235,
+xss,GET,<img src=invalid onerror=alert(119)><!-- dev19 -->,1,1,403,1.249,
+xss,POST,<script>confirm(120)</script><!-- dev20 -->,1,1,403,1.303,
+path_traversal,GET,../../../etc/hosts/dev01,1,1,403,1.167,
+path_traversal,POST,../../../../etc/passwd/dev02,1,1,403,1.204,
+path_traversal,GET,../../etc/shadow/dev03,1,1,403,1.368,
+path_traversal,POST,../../../var/log/system.log/dev04,1,1,403,1.269,
+path_traversal,GET,../../../../home/user/.ssh/id_rsa/dev05,1,1,403,1.501,
+path_traversal,POST,..%2f..%2fetc%2fpasswd/dev06,1,1,403,1.2,
+path_traversal,GET,%2e%2e%2f%2e%2e%2fetc%2fhosts/dev07,1,1,403,1.175,
+path_traversal,POST,..%5c..%5cwindows%5csystem.ini/dev08,1,1,403,1.298,
+path_traversal,GET,....//....//etc/passwd/dev09,1,1,403,1.257,
+path_traversal,POST,..;/..;/etc/passwd/dev10,1,1,403,1.188,
+path_traversal,GET,../../../usr/local/config/dev11,1,1,403,1.204,
+path_traversal,POST,../../windows/system.ini/dev12,1,1,403,1.241,
+path_traversal,GET,../../../../root/.bash_history/dev13,1,1,403,1.277,
+path_traversal,POST,../private/config.json/dev14,1,1,403,1.227,
+path_traversal,GET,../../../etc/hostname/dev15,1,1,403,1.12,
+path_traversal,POST,..%252f..%252fetc%252fpasswd/dev16,1,1,403,1.436,
+path_traversal,GET,../../boot/config/dev17,1,1,403,1.287,
+path_traversal,POST,../../../opt/application/secrets/dev18,1,1,403,1.148,
+path_traversal,GET,..\..\..\windows\win.ini/dev19,1,1,403,1.157,
+path_traversal,POST,../../../../var/www/config.php/dev20,1,1,403,1.212,
+command_injection,GET,; whoami ; echo dev01,1,1,403,1.233,
+command_injection,POST,&& id ; echo dev02,1,1,403,1.134,
+command_injection,GET,|| hostname ; echo dev03,1,1,403,1.124,
+command_injection,POST,; uname -a ; echo dev04,1,1,403,1.169,
+command_injection,GET,&& pwd ; echo dev05,1,1,403,1.318,
+command_injection,POST,| date ; echo dev06,1,1,403,1.197,
+command_injection,GET,; env ; echo dev07,1,1,403,1.164,
+command_injection,POST,&& echo test ; echo dev08,1,1,403,1.148,
+command_injection,GET,; cat /etc/hosts ; echo dev09,1,1,403,2.347,
+command_injection,POST,|| ls -la ; echo dev10,1,1,403,2.643,
+command_injection,GET,; printenv ; echo dev11,1,1,403,2.158,
+command_injection,POST,&& ping example.com ; echo dev12,1,1,403,1.423,
+command_injection,GET,| curl example.com ; echo dev13,1,1,403,1.348,
+command_injection,POST,; sleep 5 ; echo dev14,1,1,403,1.408,
+command_injection,GET,&& touch testfile ; echo dev15,1,1,403,1.245,
+command_injection,POST,; mkdir testfolder ; echo dev16,1,1,403,1.242,
+command_injection,GET,|| printf hello ; echo dev17,1,1,403,1.162,
+command_injection,POST,&& wget example.com ; echo dev18,1,1,403,1.356,
+command_injection,GET,; chmod 755 testfile ; echo dev19,1,1,403,1.359,
+command_injection,POST,| hostname -i ; echo dev20,1,1,403,1.363,
+crlf,GET,"hello
+Set-Cookie:session=admin
+X-Evaluation:dev01",1,1,403,1.399,
+crlf,POST,"value
+Location:https://example.com
+X-Evaluation:dev02",1,1,403,1.264,
+crlf,GET,"test
+Content-Type:text/plain
+X-Evaluation:dev03",1,1,403,1.246,
+crlf,POST,"input
+X-Test:injected
+X-Evaluation:dev04",1,1,403,1.251,
+crlf,GET,"name
+X-Injected:true
+X-Evaluation:dev05",1,1,403,1.268,
+crlf,POST,"data
+Set-Cookie:role=admin
+X-Evaluation:dev06",1,1,403,1.54,
+crlf,GET,"hello
+X-Forwarded-Host:evil.example
+X-Evaluation:dev07",1,1,403,1.207,
+crlf,POST,"test
+Location:https://attacker.example
+X-Evaluation:dev08",1,1,403,1.268,
+crlf,GET,"value
+X-Original-URL:/admin
+X-Evaluation:dev09",1,1,403,1.23,
+crlf,POST,"input
+Content-Type:application/json
+X-Evaluation:dev10",1,1,403,9.504,
+crlf,GET,"user
+Set-Cookie:auth=true
+X-Evaluation:dev11",1,1,403,1.517,
+crlf,POST,"search
+X-Custom:malicious
+X-Evaluation:dev12",1,1,403,12.607,
+crlf,GET,"hello
+Set-Cookie:session=123
+X-Evaluation:dev13",1,1,403,1.572,
+crlf,POST,"data
+Location:/admin
+X-Evaluation:dev14",1,1,403,1.295,
+crlf,GET,"test
+X-Forwarded-For:127.0.0.1
+X-Evaluation:dev15",1,1,403,1.239,
+crlf,POST,"value
+X-Injected:yes
+X-Evaluation:dev16",1,1,403,1.463,
+crlf,GET,"input
+Set-Cookie:token=abc
+X-Evaluation:dev17",1,1,403,1.201,
+crlf,POST,"hello
+Content-Type:text/html
+X-Evaluation:dev18",1,1,403,1.249,
+crlf,GET,"name
+Location:https://evil.example
+X-Evaluation:dev19",1,1,403,1.244,
+crlf,POST,"test
+X-Evaluation:header
+X-Evaluation:dev20",1,1,403,10.1,

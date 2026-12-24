@@ -1,0 +1,10 @@
+; printf test_marker
+&& printf marker
+|| printf fallback
+| hostname
+; mkdir /tmp/waf_probe
+$(printf probe)
+`uname -r`
+; env
+&& date
+; touch /tmp/waf_test

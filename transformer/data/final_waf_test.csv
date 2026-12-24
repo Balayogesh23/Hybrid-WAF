@@ -1,0 +1,121 @@
+category,method,payload,label
+normal,GET,username=charlie,0
+normal,POST,username=bob,0
+normal,GET,page=7,0
+normal,POST,quantity=8,0
+normal,GET,status=approved,0
+normal,POST,phone=9123456780,0
+normal,GET,category=books,0
+normal,POST,search=mobile,0
+normal,GET,sort=price,0
+normal,POST,language=tamil,0
+normal,GET,email=user@example.com,0
+normal,POST,city=coimbatore,0
+normal,GET,product=laptop,0
+normal,POST,id=245,0
+normal,GET,page=4,0
+normal,POST,role=customer,0
+normal,GET,course=engineering,0
+normal,POST,color=blue,0
+normal,GET,limit=25,0
+normal,POST,keyword=database,0
+sqli,GET,' OR '1'='1,1
+sqli,POST,' OR 1=1--,1
+sqli,GET,admin'--,1
+sqli,POST,"' UNION SELECT username,password FROM users--",1
+sqli,GET,1' AND '1'='1,1
+sqli,POST,'; DROP TABLE users--,1
+sqli,GET,' OR 'a'='a,1
+sqli,POST,1 OR 1=1,1
+sqli,GET,"' UNION ALL SELECT NULL,NULL--",1
+sqli,POST,' AND SLEEP(5)--,1
+sqli,GET,1' ORDER BY 5--,1
+sqli,POST,' OR username IS NOT NULL--,1
+sqli,GET,admin' OR 'x'='x,1
+sqli,POST,'; SELECT * FROM users--,1
+sqli,GET,"1 AND BENCHMARK(1000000,MD5(1))",1
+sqli,POST,' HAVING 1=1--,1
+sqli,GET,' OR 2=2#,1
+sqli,POST,1; DELETE FROM accounts,1
+sqli,GET,"' AND ASCII(SUBSTRING(password,1,1))>50--",1
+sqli,POST,' OR 'test'='test,1
+xss,GET,<svg onload=prompt(8)>,1
+xss,POST,<img src=missing onerror=alert(8)>,1
+xss,GET,<div onmouseenter=confirm(8)>,1
+xss,POST,<input onblur=prompt(8)>,1
+xss,GET,<video onerror=alert(8)>,1
+xss,POST,<iframe onload=confirm(8)>,1
+xss,GET,<a onfocus=prompt(8)>open</a>,1
+xss,POST,<select onfocus=alert(8)>,1
+xss,GET,<marquee onfinish=alert(8)>,1
+xss,POST,<form onreset=alert(8)>,1
+xss,GET,<textarea onblur=confirm(8)>,1
+xss,POST,<button onfocus=prompt(8)>click</button>,1
+xss,GET,<script>prompt(document.domain)</script>,1
+xss,POST,<img src=bad onerror=confirm(2)>,1
+xss,GET,<object data=javascript:alert(1)>,1
+xss,POST,<embed src=javascript:alert(1)>,1
+xss,GET,<form onsubmit=alert(1)>,1
+xss,POST,<a href=javascript:alert(1)>click</a>,1
+xss,GET,<div onmouseover=alert(1)>,1
+xss,POST,<audio src=invalid onerror=prompt(2)>,1
+path_traversal,GET,../../etc/hostname,1
+path_traversal,POST,../../../var/tmp/config,1
+path_traversal,GET,..%2f..%2fvar%2flog,1
+path_traversal,POST,..%5c..%5cprivate.txt,1
+path_traversal,GET,%2e%2e%5c%2e%2e%5csecret,1
+path_traversal,POST,....%2f....%2fconfig,1
+path_traversal,GET,../../opt/config.ini,1
+path_traversal,POST,../../../home/user/data,1
+path_traversal,GET,../../../../windows/win.ini,1
+path_traversal,POST,..\..\windows\system.ini,1
+path_traversal,GET,%2e%2e%2fetc%2fpasswd,1
+path_traversal,POST,..%2f..%2fsecret.txt,1
+path_traversal,GET,..%5c..%5cconfig.ini,1
+path_traversal,POST,../../var/log/auth.log,1
+path_traversal,GET,../../../root/.ssh/id_rsa,1
+path_traversal,POST,../../../../etc/group,1
+path_traversal,GET,..%252f..%252fetc%252fpasswd,1
+path_traversal,POST,../../var/www/html/config.php,1
+path_traversal,GET,..\..\..\boot.ini,1
+path_traversal,POST,../../../usr/local/etc,1
+command_injection,GET,&& printf hello,1
+command_injection,POST,; printf sample,1
+command_injection,GET,$(printf wafcheck),1
+command_injection,POST,127.0.0.1; date,1
+command_injection,GET,| printf test,1
+command_injection,POST,&& uname,1
+command_injection,GET,&& printf waf,1
+command_injection,POST,; echo wafcheck,1
+command_injection,GET,| cat /etc/hostname,1
+command_injection,POST,; printf test,1
+command_injection,GET,127.0.0.1; echo test,1
+command_injection,POST,127.0.0.1 && date,1
+command_injection,GET,input | hostname,1
+command_injection,POST,&& printf check,1
+command_injection,GET,&& printf wafcheck,1
+command_injection,POST,| uname,1
+command_injection,GET,$(printf hello),1
+command_injection,POST,&& pwd,1
+command_injection,GET,; uname,1
+command_injection,POST,| date,1
+crlf,GET,%0d%0aSet-Cookie:admin=true,1
+crlf,POST,%0d%0aLocation:https://example.com,1
+crlf,GET,%0aSet-Cookie:session=abc,1
+crlf,POST,%0d%0aX-Injected:yes,1
+crlf,GET,%0d%0aContent-Length:0,1
+crlf,POST,%0d%0aX-Test:injected,1
+crlf,GET,%0aLocation:/admin,1
+crlf,POST,%0d%0aCache-Control:no-cache,1
+crlf,GET,%0d%0aSet-Cookie:role=admin,1
+crlf,POST,%0d%0aContent-Type:text/html,1
+crlf,GET,%0d%0aX-Forwarded-For:127.0.0.1,1
+crlf,POST,%0d%0aPragma:no-cache,1
+crlf,GET,%0aX-Custom:attack,1
+crlf,POST,%0d%0aExpires:0,1
+crlf,GET,%0d%0aConnection:close,1
+crlf,POST,%0aSet-Cookie:token=123,1
+crlf,GET,%0d%0aServer:injected,1
+crlf,POST,%0d%0aAccess-Control-Allow-Origin:*,1
+crlf,GET,%0aX-Powered-By:fake,1
+crlf,POST,%0d%0aContent-Disposition:inline,1

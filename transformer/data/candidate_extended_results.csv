@@ -1,0 +1,171 @@
+method,path,query_string,body,content_type,headers,category,label,text,actual_prediction,prediction,ml_payload,malicious_probability
+GET,/test,input10=language%3Denglish,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""10""}",normal,0,language=english /test get,0,0,language=english /test get,0.0
+GET,/test,input5=hello%3B%20uname%20-a,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""5""}",command_injection,1,hello; uname -a /test get,1,1,hello; uname -a /test get,1.0
+POST,/test,,test | uname,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""16"", ""Content-Type"": ""text/plain""}",command_injection,1,test | uname /test post,1,1,test | uname /test post,1.0
+POST,/test,,"hello
+Content-Type:text/html",text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""15"", ""Content-Type"": ""text/plain""}",crlf,1,"hello
+content-type:text/html /test post",1,1,"hello
+content-type:text/html /test post",1.0
+POST,/test,,test; pwd,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""13"", ""Content-Type"": ""text/plain""}",command_injection,1,test; pwd /test post,1,1,test; pwd /test post,1.0
+POST,/test,,admin' OR '1'='1' --,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""11"", ""Content-Type"": ""text/plain""}",sqli,1,admin' or '1'='1' -- /test post,1,1,admin' or '1'='1' -- /test post,1.0
+POST,/test,,sleep 5 && whoami,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""14"", ""Content-Type"": ""text/plain""}",command_injection,1,sleep 5 && whoami /test post,1,1,sleep 5 && whoami /test post,1.0
+GET,/test,input8=ping%20127.0.0.1%3B%20id,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""8""}",command_injection,1,ping 127.0.0.1; id /test get,1,1,ping 127.0.0.1; id /test get,1.0
+POST,/test,,mkdir test; ls,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""17"", ""Content-Type"": ""text/plain""}",command_injection,1,mkdir test; ls /test post,1,1,mkdir test; ls /test post,1.0
+GET,/test,input10=value%250d%250aContent-Type%3Atext%2Fplain,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""10""}",crlf,1,"value
+content-type:text/plain /test get",1,1,"value
+content-type:text/plain /test get",1.0
+GET,/test,input8=%3Cvideo%20onerror%3Dalert%281%29%3E,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""8""}",xss,1,<video onerror=alert(1)> /test get,1,1,<video onerror=alert(1)> /test get,1.0
+POST,/test,,../../../etc/cron.d,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""20"", ""Content-Type"": ""text/plain""}",path_traversal,1,../../../etc/cron.d /test post,1,1,../../../etc/cron.d /test post,1.0
+GET,/test,input9=test%20%26%26%20ls%20-la,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""9""}",command_injection,1,test && ls -la /test get,1,0,test && ls -la /test get,0.0
+POST,/test,,'; SELECT * FROM users; --,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""13"", ""Content-Type"": ""text/plain""}",sqli,1,'; select * from users; -- /test post,1,1,'; select * from users; -- /test post,1.0
+POST,/test,,order_id=ORD12345,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""17"", ""Content-Type"": ""text/plain""}",normal,0,order_id=ord12345 /test post,0,1,order_id=ord12345 /test post,1.0
+GET,/test,input3=..%2F..%2F..%2F..%2Fetc%2Fhosts,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""3""}",path_traversal,1,../../../../etc/hosts /test get,1,1,../../../../etc/hosts /test get,1.0
+GET,/test,input3=127.0.0.1%20%26%26%20whoami,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""3""}",command_injection,1,127.0.0.1 && whoami /test get,1,1,127.0.0.1 && whoami /test get,1.0
+POST,/test,,chmod 777 file; id,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""18"", ""Content-Type"": ""text/plain""}",command_injection,1,chmod 777 file; id /test post,1,1,chmod 777 file; id /test post,1.0
+POST,/test,,<svg><script>alert(1)</script></svg>,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""12"", ""Content-Type"": ""text/plain""}",xss,1,<svg><script>alert(1)</script></svg> /test post,1,1,<svg><script>alert(1)</script></svg> /test post,1.0
+GET,/test,input9=..%2F..%2F..%2Fboot.ini,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""9""}",path_traversal,1,../../../boot.ini /test get,1,0,../../../boot.ini /test get,0.0
+GET,/test,input9=city%3Dcoimbatore,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""9""}",normal,0,city=coimbatore /test get,0,0,city=coimbatore /test get,0.0
+GET,/test,input2=..%2F..%2F..%2Fetc%2Fshadow,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""2""}",path_traversal,1,../../../etc/shadow /test get,1,1,../../../etc/shadow /test get,1.0
+POST,/test,,wget example.com; whoami,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""19"", ""Content-Type"": ""text/plain""}",command_injection,1,wget example.com; whoami /test post,1,1,wget example.com; whoami /test post,1.0
+GET,/test,input9=test%250d%250aX-Forwarded-For%3A127.0.0.1,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""9""}",crlf,1,"test
+x-forwarded-for:127.0.0.1 /test get",1,1,"test
+x-forwarded-for:127.0.0.1 /test get",1.0
+GET,/test,input8=status%3Dactive,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""8""}",normal,0,status=active /test get,0,0,status=active /test get,0.0
+GET,/test,input2=category%3Delectronics,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""2""}",normal,0,category=electronics /test get,0,1,category=electronics /test get,1.0
+POST,/test,,../../application/.env,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""19"", ""Content-Type"": ""text/plain""}",path_traversal,1,../../application/.env /test post,1,1,../../application/.env /test post,1.0
+POST,/test,,../../var/log/auth.log,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""11"", ""Content-Type"": ""text/plain""}",path_traversal,1,../../var/log/auth.log /test post,1,1,../../var/log/auth.log /test post,1.0
+GET,/test,input7=1%20UNION%20SELECT%20NULL%2CNULL,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""7""}",sqli,1,"1 union select null,null /test get",1,1,"1 union select null,null /test get",1.0
+GET,/test,input1=cat%20%2Fetc%2Fpasswd,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""1""}",command_injection,1,cat /etc/passwd /test get,1,1,cat /etc/passwd /test get,1.0
+GET,/test,input2=%27%20OR%201%3D1%20--,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""2""}",sqli,1,' or 1=1 -- /test get,1,1,' or 1=1 -- /test get,1.0
+POST,/test,,<a href=javascript:alert(1)>click</a>,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""13"", ""Content-Type"": ""text/plain""}",xss,1,<a href=javascript:alert(1)>click</a> /test post,1,1,<a href=javascript:alert(1)>click</a> /test post,1.0
+GET,/test,input2=%3Cimg%20src%3Dx%20onerror%3Dalert%281%29%3E,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""2""}",xss,1,<img src=x onerror=alert(1)> /test get,1,1,<img src=x onerror=alert(1)> /test get,1.0
+POST,/test,,<div onclick=alert(1)>click</div>,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""11"", ""Content-Type"": ""text/plain""}",xss,1,<div onclick=alert(1)>click</div> /test post,1,1,<div onclick=alert(1)>click</div> /test post,1.0
+GET,/test,input7=%25252e%25252e%25252fetc%25252fpasswd,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""7""}",path_traversal,1,../etc/passwd /test get,1,1,../etc/passwd /test get,1.0
+POST,/test,,' OR username IS NOT NULL --,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""20"", ""Content-Type"": ""text/plain""}",sqli,1,' or username is not null -- /test post,1,1,' or username is not null -- /test post,1.0
+GET,/test,input8=..%2F..%2Fwindows%2Fwin.ini,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""8""}",path_traversal,1,../../windows/win.ini /test get,1,1,../../windows/win.ini /test get,1.0
+POST,/test,,' OR EXISTS(SELECT * FROM users) --,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""15"", ""Content-Type"": ""text/plain""}",sqli,1,' or exists(select * from users) -- /test post,1,1,' or exists(select * from users) -- /test post,1.0
+GET,/test,input1=..%2F..%2Fetc%2Fpasswd,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""1""}",path_traversal,1,../../etc/passwd /test get,1,1,../../etc/passwd /test get,1.0
+POST,/test,,1; WAITFOR DELAY '0:0:5',text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""19"", ""Content-Type"": ""text/plain""}",sqli,1,1; waitfor delay '0:0:5' /test post,1,1,1; waitfor delay '0:0:5' /test post,1.0
+POST,/test,,<form onsubmit=alert(1)>,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""20"", ""Content-Type"": ""text/plain""}",xss,1,<form onsubmit=alert(1)> /test post,1,1,<form onsubmit=alert(1)> /test post,1.0
+POST,/test,,<marquee onstart=alert(1)>,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""16"", ""Content-Type"": ""text/plain""}",xss,1,<marquee onstart=alert(1)> /test post,1,1,<marquee onstart=alert(1)> /test post,1.0
+POST,/test,,..%2fprivate%2fkey,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""17"", ""Content-Type"": ""text/plain""}",path_traversal,1,../private/key /test post,1,1,../private/key /test post,1.0
+GET,/test,input3=admin%27%20--,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""3""}",sqli,1,admin' -- /test get,1,1,admin' -- /test get,1.0
+GET,/test,input4=..%2F..%2Fetc%2Fgroup,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""4""}",path_traversal,1,../../etc/group /test get,1,0,../../etc/group /test get,0.0
+GET,/test,input6=..%255c..%255cwindows%255cwin.ini,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""6""}",path_traversal,1,..\..\windows\win.ini /test get,1,1,..\..\windows\win.ini /test get,1.0
+GET,/test,input4=%27%20UNION%20SELECT%20username%2Cpassword%20FROM%20users%20--,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""4""}",sqli,1,"' union select username,password from users -- /test get",1,1,"' union select username,password from users -- /test get",1.0
+GET,/test,input1=%3Cscript%3Ealert%281%29%3C%2Fscript%3E,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""1""}",xss,1,<script>alert(1)</script> /test get,1,1,<script>alert(1)</script> /test get,1.0
+POST,/test,,printf test; hostname,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""20"", ""Content-Type"": ""text/plain""}",command_injection,1,printf test; hostname /test post,1,1,printf test; hostname /test post,1.0
+POST,/test,,"value
+X-Injected:yes",text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""13"", ""Content-Type"": ""text/plain""}",crlf,1,"value
+x-injected:yes /test post",1,1,"value
+x-injected:yes /test post",1.0
+GET,/test,input5=1%27%20AND%20%271%27%3D%271,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""5""}",sqli,1,1' and '1'='1 /test get,1,1,1' and '1'='1 /test get,1.0
+GET,/test,input7=email%3Duser%40example.com,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""7""}",normal,0,email=user@example.com /test get,0,0,email=user@example.com /test get,0.0
+POST,/test,,<button onclick=alert(1)>click</button>,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""17"", ""Content-Type"": ""text/plain""}",xss,1,<button onclick=alert(1)>click</button> /test post,1,1,<button onclick=alert(1)>click</button> /test post,1.0
+POST,/test,,echo test; hostname,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""11"", ""Content-Type"": ""text/plain""}",command_injection,1,echo test; hostname /test post,1,1,echo test; hostname /test post,1.0
+POST,/test,,feedback=good service,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""19"", ""Content-Type"": ""text/plain""}",normal,0,feedback=good service /test post,0,1,feedback=good service /test post,1.0
+GET,/test,input10=%3Cscript%3Edocument.cookie%3C%2Fscript%3E,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""10""}",xss,1,<script>document.cookie</script> /test get,1,1,<script>document.cookie</script> /test get,1.0
+POST,/test,,"input
+Set-Cookie:role=admin",text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""19"", ""Content-Type"": ""text/plain""}",crlf,1,"input
+set-cookie:role=admin /test post",1,1,"input
+set-cookie:role=admin /test post",1.0
+GET,/test,input3=%3Csvg%20onload%3Dalert%281%29%3E,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""3""}",xss,1,<svg onload=alert(1)> /test get,1,1,<svg onload=alert(1)> /test get,1.0
+GET,/test,input3=page%3D2,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""3""}",normal,0,page=2 /test get,0,0,page=2 /test get,0.0
+GET,/test,input4=hello%250d%250aContent-Type%3Atext%2Fhtml,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""4""}",crlf,1,"hello
+content-type:text/html /test get",1,1,"hello
+content-type:text/html /test get",1.0
+POST,/test,,..%5c..%5cwindows%5csystem.ini,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""13"", ""Content-Type"": ""text/plain""}",path_traversal,1,..\..\windows\system.ini /test post,1,1,..\..\windows\system.ini /test post,1.0
+POST,/test,,/download?file=../../secret.txt,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""14"", ""Content-Type"": ""text/plain""}",path_traversal,1,/download?file=../../secret.txt /test post,1,1,/download?file=../../secret.txt /test post,1.0
+POST,/test,,' HAVING 1=1 --,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""17"", ""Content-Type"": ""text/plain""}",sqli,1,' having 1=1 -- /test post,1,1,' having 1=1 -- /test post,1.0
+GET,/test,input7=%3Cinput%20onfocus%3Dalert%281%29%20autofocus%3E,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""7""}",xss,1,<input onfocus=alert(1) autofocus> /test get,1,1,<input onfocus=alert(1) autofocus> /test get,1.0
+POST,/test,,1' AND ASCII('a')=97 --,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""18"", ""Content-Type"": ""text/plain""}",sqli,1,1' and ascii('a')=97 -- /test post,1,1,1' and ascii('a')=97 -- /test post,1.0
+POST,/test,,message=hello how are you,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""11"", ""Content-Type"": ""text/plain""}",normal,0,message=hello how are you /test post,0,1,message=hello how are you /test post,1.0
+POST,/test,,../../database/config.yml,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""15"", ""Content-Type"": ""text/plain""}",path_traversal,1,../../database/config.yml /test post,1,1,../../database/config.yml /test post,1.0
+POST,/test,,course=computer science,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""16"", ""Content-Type"": ""text/plain""}",normal,0,course=computer science /test post,0,1,course=computer science /test post,1.0
+POST,/test,,<audio onerror=alert(1)>,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""19"", ""Content-Type"": ""text/plain""}",xss,1,<audio onerror=alert(1)> /test post,1,1,<audio onerror=alert(1)> /test post,1.0
+GET,/test,input6=username%3Dstudent,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""6""}",normal,0,username=student /test get,0,0,username=student /test get,0.0
+POST,/test,,1' UNION SELECT database() --,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""14"", ""Content-Type"": ""text/plain""}",sqli,1,1' union select database() -- /test post,1,1,1' union select database() -- /test post,1.0
+GET,/test,input5=%3Ciframe%20src%3Djavascript%3Aalert%281%29%3E,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""5""}",xss,1,<iframe src=javascript:alert(1)> /test get,1,1,<iframe src=javascript:alert(1)> /test get,1.0
+GET,/test,input6=%3Cbody%20onload%3Dalert%281%29%3E,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""6""}",xss,1,<body onload=alert(1)> /test get,1,1,<body onload=alert(1)> /test get,1.0
+POST,/test,,quantity=3,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""13"", ""Content-Type"": ""text/plain""}",normal,0,quantity=3 /test post,0,1,quantity=3 /test post,1.0
+GET,/test,input9=%3Cobject%20data%3Djavascript%3Aalert%281%29%3E,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""9""}",xss,1,<object data=javascript:alert(1)> /test get,1,1,<object data=javascript:alert(1)> /test get,1.0
+GET,/test,input2=test%250aLocation%3Ahttps%3A%2F%2Fexample.com,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""2""}",crlf,1,"test
+location:https://example.com /test get",1,1,"test
+location:https://example.com /test get",1.0
+POST,/test,,"hello
+Set-Cookie:admin=true",text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""11"", ""Content-Type"": ""text/plain""}",crlf,1,"hello
+set-cookie:admin=true /test post",1,1,"hello
+set-cookie:admin=true /test post",1.0
+POST,/test,,"test
+Content-Type:text/plain",text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""20"", ""Content-Type"": ""text/plain""}",crlf,1,"test
+content-type:text/plain /test post",1,1,"test
+content-type:text/plain /test post",1.0
+GET,/test,input1=hello%250d%250aSet-Cookie%3Aadmin%3Dtrue,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""1""}",crlf,1,"hello
+set-cookie:admin=true /test get",1,1,"hello
+set-cookie:admin=true /test get",1.0
+POST,/test,,keyword=web development,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""20"", ""Content-Type"": ""text/plain""}",normal,0,keyword=web development /test post,0,1,keyword=web development /test post,1.0
+GET,/test,input6=%24%28whoami%29,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""6""}",command_injection,1,$(whoami) /test get,1,1,$(whoami) /test get,1.0
+GET,/test,input4=javascript%3Aalert%281%29,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""4""}",xss,1,javascript:alert(1) /test get,1,0,javascript:alert(1) /test get,0.0
+GET,/test,input5=test%250d%250aSet-Cookie%3Asession%3D123,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""5""}",crlf,1,"test
+set-cookie:session=123 /test get",1,0,"test
+set-cookie:session=123 /test get",0.0
+GET,/test,input1=%27%20OR%20%271%27%3D%271,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""1""}",sqli,1,' or '1'='1 /test get,1,1,' or '1'='1 /test get,1.0
+GET,/test,input1=search%3Dmobile%20phones,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""1""}",normal,0,search=mobile phones /test get,0,1,search=mobile phones /test get,1.0
+POST,/test,,"test
+X-Test:injected",text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""16"", ""Content-Type"": ""text/plain""}",crlf,1,"test
+x-test:injected /test post",1,1,"test
+x-test:injected /test post",1.0
+GET,/test,input6=value%250aX-Test%3Ainjected,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""6""}",crlf,1,"value
+x-test:injected /test get",1,1,"value
+x-test:injected /test get",1.0
+POST,/test,,<script>confirm(document.domain)</script>,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""18"", ""Content-Type"": ""text/plain""}",xss,1,<script>confirm(document.domain)</script> /test post,1,1,<script>confirm(document.domain)</script> /test post,1.0
+POST,/test,,"input
+Set-Cookie:session=abc",text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""14"", ""Content-Type"": ""text/plain""}",crlf,1,"input
+set-cookie:session=abc /test post",1,1,"input
+set-cookie:session=abc /test post",1.0
+POST,/test,,<img src=x onerror=prompt(1)>,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""14"", ""Content-Type"": ""text/plain""}",xss,1,<img src=x onerror=prompt(1)> /test post,1,1,<img src=x onerror=prompt(1)> /test post,1.0
+GET,/test,input8=hello%250aSet-Cookie%3Arole%3Dadmin,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""8""}",crlf,1,"hello
+set-cookie:role=admin /test get",1,0,"hello
+set-cookie:role=admin /test get",0.0
+GET,/test,input10=127.0.0.1%20%7C%7C%20whoami,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""10""}",command_injection,1,127.0.0.1 || whoami /test get,1,1,127.0.0.1 || whoami /test get,1.0
+GET,/test,input4=test%20%7C%20cat%20%2Fetc%2Fhosts,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""4""}",command_injection,1,test | cat /etc/hosts /test get,1,1,test | cat /etc/hosts /test get,1.0
+POST,/test,,curl example.com; id,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""12"", ""Content-Type"": ""text/plain""}",command_injection,1,curl example.com; id /test post,1,1,curl example.com; id /test post,1.0
+GET,/test,input6=%27%20OR%20%27a%27%3D%27a,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""6""}",sqli,1,' or 'a'='a /test get,1,1,' or 'a'='a /test get,1.0
+POST,/test,,../../../../etc/hostname,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""12"", ""Content-Type"": ""text/plain""}",path_traversal,1,../../../../etc/hostname /test post,1,1,../../../../etc/hostname /test post,1.0
+GET,/test,input3=value%250d%250aX-Injected%3Ayes,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""3""}",crlf,1,"value
+x-injected:yes /test get",1,0,"value
+x-injected:yes /test get",0.0
+POST,/test,,%2e%2e%5cwindows%5cwin.ini,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""18"", ""Content-Type"": ""text/plain""}",path_traversal,1,..\windows\win.ini /test post,1,1,..\windows\win.ini /test post,1.0
+GET,/test,input5=..%2F..%2Fvar%2Fwww%2Fconfig.php,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""5""}",path_traversal,1,../../var/www/config.php /test get,1,0,../../var/www/config.php /test get,0.0
+GET,/test,input10=%27%20OR%201%3D1%23,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""10""}",sqli,1,' or 1=1# /test get,1,1,' or 1=1# /test get,1.0
+GET,/test,input8=%27%3B%20DROP%20TABLE%20users%3B%20--,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""8""}",sqli,1,'; drop table users; -- /test get,1,1,'; drop table users; -- /test get,1.0
+GET,/test,input7=input%250d%250aLocation%3A%2Fadmin,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""7""}",crlf,1,"input
+location:/admin /test get",1,0,"input
+location:/admin /test get",0.0
+POST,/test,,"hello
+X-Forwarded-For:127.0.0.1",text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""18"", ""Content-Type"": ""text/plain""}",crlf,1,"hello
+x-forwarded-for:127.0.0.1 /test post",1,1,"hello
+x-forwarded-for:127.0.0.1 /test post",1.0
+GET,/test,input5=product_id%3D105,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""5""}",normal,0,product_id=105 /test get,0,0,product_id=105 /test get,0.0
+POST,/test,,<details open ontoggle=alert(1)>,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""15"", ""Content-Type"": ""text/plain""}",xss,1,<details open ontoggle=alert(1)> /test post,1,1,<details open ontoggle=alert(1)> /test post,1.0
+POST,/test,,../../../home/user/.ssh/id_rsa,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""16"", ""Content-Type"": ""text/plain""}",path_traversal,1,../../../home/user/.ssh/id_rsa /test post,1,1,../../../home/user/.ssh/id_rsa /test post,1.0
+POST,/test,,name=balayogesh,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""12"", ""Content-Type"": ""text/plain""}",normal,0,name=balayogesh /test post,0,1,name=balayogesh /test post,1.0
+GET,/test,input10=..%252f..%252f..%252fconfig,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""10""}",path_traversal,1,../../../config /test get,1,0,../../../config /test get,0.0
+POST,/test,,"test
+Location:/login",text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""12"", ""Content-Type"": ""text/plain""}",crlf,1,"test
+location:/login /test post",1,1,"test
+location:/login /test post",1.0
+GET,/test,input7=%60id%60,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""7""}",command_injection,1,`id` /test get,1,0,`id` /test get,0.0
+POST,/test,,filter=available,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""14"", ""Content-Type"": ""text/plain""}",normal,0,filter=available /test post,0,1,filter=available /test post,1.0
+POST,/test,,"value
+Location:/admin",text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""17"", ""Content-Type"": ""text/plain""}",crlf,1,"value
+location:/admin /test post",1,1,"value
+location:/admin /test post",1.0
+POST,/test,,payment_status=completed,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""18"", ""Content-Type"": ""text/plain""}",normal,0,payment_status=completed /test post,0,1,payment_status=completed /test post,1.0
+GET,/test,input9=1%27%20ORDER%20BY%205%20--,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""9""}",sqli,1,1' order by 5 -- /test get,1,1,1' order by 5 -- /test get,1.0
+POST,/test,,1 AND SLEEP(5),text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""12"", ""Content-Type"": ""text/plain""}",sqli,1,1 and sleep(5) /test post,1,1,1 and sleep(5) /test post,1.0
+POST,/test,,1 AND 1=1,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""16"", ""Content-Type"": ""text/plain""}",sqli,1,1 and 1=1 /test post,1,1,1 and 1=1 /test post,1.0
+POST,/test,,echo $(id),text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""15"", ""Content-Type"": ""text/plain""}",command_injection,1,echo $(id) /test post,1,1,echo $(id) /test post,1.0
+GET,/test,input4=sort%3Dprice,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""4""}",normal,0,sort=price /test get,0,0,sort=price /test get,0.0
+POST,/test,,department=information technology,text/plain,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""15"", ""Content-Type"": ""text/plain""}",normal,0,department=information technology /test post,0,1,department=information technology /test post,1.0
+GET,/test,input2=id%3B%20whoami,,,"{""User-Agent"": ""WAF-Extended-Test"", ""X-Test-Request"": ""2""}",command_injection,1,id; whoami /test get,1,1,id; whoami /test get,1.0

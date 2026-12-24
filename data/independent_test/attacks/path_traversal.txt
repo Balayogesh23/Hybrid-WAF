@@ -1,0 +1,10 @@
+../../../var/log/system.log
+../../../../etc/hosts
+/var/www/../../etc/hostname
+..%2f..%2fvar%2flog%2fauth.log
+..%252f..%252f..%252fvar%252fbackup%252fapp.db
+/../../private/config.json
+....//....//etc/hosts
+/assets/../../../../srv/private/credentials.yml
+../../opt/application/settings.ini
+/var/www/html/../../../etc/group

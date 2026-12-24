@@ -1,0 +1,49 @@
+payload,label,category
+$(hostname),1,command_injection
+1 or 1=1,1,sqli
+true,0,normal
+price,0,normal
+' and (select count(*) from users)>0 --,1,sqli
+' or sleep(5) --,1,sqli
+<marquee onstart=alert(1)>,1,xss
+127.0.0.1 | hostname,1,command_injection
+../../../../root/.bash_history,1,path_traversal
+<style>@import 'javascript:alert(1)';</style>,1,xss
+limit=20,0,normal
+../../../etc/hosts,1,path_traversal
+""" or 1=1 --",1,sqli
+"') union select null,null--",1,sqli
+"' and substring(version(),1,1)='5' --",1,sqli
+language=english,0,normal
+sort=ascending,0,normal
+..////..////etc/passwd,1,path_traversal
+|| whoami,1,command_injection
+"/%
+0aset-cookie:crlf=injection",1,crlf
+theme=dark,0,normal
+"/
+set-cookie:crlf=injection",1,crlf
+<keygen onfocus=alert(1) autofocus>,1,xss
+' or 1=1 limit 1 --,1,sqli
+../../../etc/passwd,1,path_traversal
+' or 1=1 /*,1,sqli
+20,0,normal
+../../var/log,1,path_traversal
+../../../,1,path_traversal
+electronics,0,normal
+../../../../etc/issue,1,path_traversal
+test && id,1,command_injection
+..\..\..\windows\system.ini,1,path_traversal
+$(whoami),1,command_injection
+../../etc/hosts,1,path_traversal
+"' and benchmark(5000000,md5(1)) --",1,sqli
+department=computer science,0,normal
+"/
+content-type:text/html",1,crlf
+"//..
+set-cookie:crlf=injection",1,crlf
+| sleep 5,1,command_injection
+status=pending,0,normal
+pincode=600001,0,normal
+enabled=false,0,normal
+<script src=https://example.invalid/xss.js></script>,1,xss

@@ -1,0 +1,55 @@
+text,label,category
+/api/search post,0,normal
+/login post,0,normal
+"/x-test:injected /checkout get",1,crlf
+"<svg onload=""alert(1)""> /api/comments get",1,xss
+"/
+x-injected:yes /api/login post",1,crlf
+' and 1=2-- /api/settings get,1,sqli
+<audio src=x onerror=alert(1)> /login post,1,xss
+..��..��etc��passwd /api/notifications get,1,path_traversal
+<script>prompt(1)</script> /api/profile patch,1,xss
+/api/status get,0,normal
+/api/logout post,0,normal
+&& sleep 5 /search get,1,command_injection
+; id /api/status get,1,command_injection
+<isindex action=javascript:alert(1) type=image> /reports get,1,xss
+/api/users/102 put,0,normal
+"<iframe srcdoc=""<script>alert(1)</script>""></iframe> /api/wishlist/items/205 delete",1,xss
+12 2026 /api/reports get,0,normal
+' or 1=1 -- /api/orders post,1,sqli
+1 or 1=1 /profile get,1,sqli
+<script>alert(1)</script> /api/users/105 patch,1,xss
+' union select null-- /api/contact post,1,sqli
+test; date /api/payment post,1,command_injection
+1' order by 1-- /news get,1,sqli
+../../../../var/log/syslog /api/profile post,1,path_traversal
+<keygen onfocus=alert(1) autofocus> /api/reviews get,1,xss
+2026 11 /reports get,0,normal
+college management system /search get,0,normal
+"<math><mtext><table><mglyph><style><!--</style><img title=""--><img src=x onerror=alert(1)>""> /contact post",1,xss
+"/
+x-test:injected /profile post",1,crlf
+true /employees get,0,normal
+/api/cart post,0,normal
+../../../home/user/.ssh/id_rsa /contact post,1,path_traversal
+../../../config.json /profile post,1,path_traversal
+' and sleep(5) -- /checkout post,1,sqli
+|| echo test /settings get,1,command_injection
+; id -g /api/users/105 patch,1,command_injection
+..\..\windows\win.ini /profile get,1,path_traversal
+/orders get,0,normal
+"<embed src=""javascript:alert(1)""> /assets/images/logo.png get",1,xss
+/api/health get,0,normal
+/api/orders/205 get,0,normal
+' and (select count(*) from users)>0 -- /cart/add post,1,sqli
+1' order by 2-- /blog get,1,sqli
+${path} /students get,1,command_injection
+; echo $path /employees get,1,command_injection
+/home get,0,normal
+| ls /employees get,1,command_injection
+../config/database.yml /register post,1,path_traversal
+$(id) /api/profile patch,1,command_injection
+it 4 /students get,0,normal
+; echo test /api/settings patch,1,command_injection
+../../windows/win.ini /profile get,1,path_traversal

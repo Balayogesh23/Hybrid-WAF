@@ -1,0 +1,50 @@
+payload,label,category
+<img src=x onerror=prompt(1)>,1,xss
+search=java programming,0,normal
+127.0.0.1; whoami,1,command_injection
+|| cat /etc/hosts,1,command_injection
+1' order by 2--,1,sqli
+"/
+set-cookie:crlf=injection",1,crlf
+' having 1=1 --,1,sqli
+website=https://example.org,0,normal
+"/
+content-length:0",1,crlf
+' and sleep(5) --,1,sqli
+"/#
+set-cookie:crlf=injection",1,crlf
+' or 1=1,1,sqli
+<img/src=x/onerror=alert(1)>,1,xss
+1' order by 1--,1,sqli
+' or '1'='1,1,sqli
+course=information technology,0,normal
+25,0,normal
+"<object data=""javascript:alert(1)""></object>",1,xss
+"/
+set-cookie:session=test",1,crlf
+' and sleep(5)--,1,sqli
+"<embed src=""javascript:alert(1)"">",1,xss
+' union select null--,1,sqli
+it,0,normal
+10 0,0,normal
+<input onfocus=alert(1) autofocus>,1,xss
+"<form action=""javascript:alert(1)""><input type=submit></form>",1,xss
+2026-12-08,0,normal
+<img src=x onerror=alert(1)>,1,xss
+../../../../usr/local/etc/passwd,1,path_traversal
+"/
+x-forwarded-for:127.0.0.1",1,crlf
+15,0,normal
+&& whoami,1,command_injection
+"/?
+set-cookie:crlf=injection",1,crlf
+2026 11,0,normal
+; curl https://example.com,1,command_injection
+<img src=x onerror=confirm(1)>,1,xss
+user_id=10025,0,normal
+pdf,0,normal
+<input onmouseover=alert(1)>,1,xss
+address=12 main road,0,normal
+....//....//....//etc/passwd,1,path_traversal
+1 and 1=2,1,sqli
+..;/..;/etc/passwd,1,path_traversal

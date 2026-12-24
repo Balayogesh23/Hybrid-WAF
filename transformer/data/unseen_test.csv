@@ -1,0 +1,81 @@
+text,label,category
+recent 12 /api/v2/catalog get,0,normal
+closed /support/tickets get,0,normal
+csv /reports/monthly get,0,normal
+inr /store/cart get,0,normal
+true /notifications get,0,normal
+books /search get,0,normal
+south price /api/v3/inventory get,0,normal
+2026 workshop /events get,0,normal
+zxq731 /shipping/track get,0,normal
+returns /faq get,0,normal
+"' union select username,password from accounts -- /search get",1,sqli
+1 and sleep(3) /search get,1,sqli
+' or 'a'='a' limit 1 -- /search get,1,sqli
+"1 union select null,null,null /search get",1,sqli
+admin') or ('1'='1 /search get,1,sqli
+"1 and 1=convert(int,@@version) /search get",1,sqli
+1; select @@version /search get,1,sqli
+' or exists(select * from users) -- /search get,1,sqli
+"1 and benchmark(1000000,sha1('test'))42 union select email from customers where active=1 /search get",1,sqli
+7 and (select count(*) from information_schema.tables)>0 /search get,1,sqli
+<svg onload=alert(document.domain)> /search get,1,xss
+<body onpageshow=alert(1)> /search get,1,xss
+<iframe src=javascript:alert(1)> /search get,1,xss
+<input autofocus onfocus=alert(1)> /search get,1,xss
+<math><mtext><table><mglyph><style><!--</style> /search get,1,xss
+javascript:prompt(document.cookie)<svg><animate onbegin=alert(7) attributename=x dur=1s> /search get,1,xss
+<object data=javascript:alert(7)> /search get,1,xss
+<a href=javascript:alert(7)>click</a> /search get,1,xss
+<form><button formaction=javascript:alert(7)>submit</button></form> /search get,1,xss
+<svg><animate onbegin=alert(7) attributename=x> /search get,1,xss
+<object data=javascript:alert(7)> /search get,1,xss
+<a href=javascript:alert(7)>click</a> /search get,1,xss
+<form><button formaction=javascript:alert(7)>submit</button></form> /search get,1,xss
+../../../../var/log/system.log /search get,1,path_traversal
+../../../etc/shadow /search get,1,path_traversal
+../../private/config.yml /search get,1,path_traversal
+/images/../../secrets/key.txt /search get,1,path_traversal
+..\..\..\windows\win.ini /search get,1,path_traversal
+..\..\boot.ini /search get,1,path_traversal
+/download?file=../../database.db /search get,1,path_traversal
+..;/..;/etc/passwd../../var/lib/app/secrets.json /search get,1,path_traversal
+..\private\backup.zip /search get,1,path_traversal
+/assets/../../config/credentials.yml /search get,1,path_traversal
+../../var/lib/app/secrets.json /search get,1,path_traversal
+..\private\backup.zip /search get,1,path_traversal
+/assets/../../config/credentials.yml /search get,1,path_traversal
+&& id -u /search get,1,command_injection
+| printenv /search get,1,command_injection
+|| date /search get,1,command_injection
+&& cat /etc/hostname /search get,1,command_injection
+| wc -c&& echo waf_probe_731 /search get,1,command_injection
+; /bin/date  %s /search get,1,command_injection
+| /usr/bin/id -u /search get,1,command_injection
+|| printf fallback_731 /search get,1,command_injection
+; /usr/bin/printf marker_731 /search get,1,command_injection
+&& echo waf_probe_731 /search get,1,command_injection
+; /bin/date  %s /search get,1,command_injection
+| /usr/bin/id -u /search get,1,command_injection
+|| printf fallback_731 /search get,1,command_injection
+; /usr/bin/printf marker_731 /search get,1,command_injection
+"
+x-injected: test /search get",1,crlf
+"
+location: https://example.invalid /search get",1,crlf
+"
+set-cookie: session=test /search get",1,crlf
+"
+content-type: text/html /search get",1,crlf
+"
+x-forwarded-for: 127.0.0.1 /search get",1,crlf
+"
+x-debug: enabled /search get",1,crlf
+"
+cache-control: no-store /search get",1,crlf
+"
+refresh: 0 /search get",1,crlf
+"
+x-test: injected /search get",1,crlf
+"
+content-length: 0 /search get",1,crlf

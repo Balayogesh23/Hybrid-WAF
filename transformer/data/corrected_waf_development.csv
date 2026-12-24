@@ -1,0 +1,161 @@
+category,method,path,text,body,content_type,label
+normal,GET,/test,username=alice&evaluation=dev01,,,0
+normal,POST,/test,category=electronics&evaluation=dev02,input=category%3Delectronics%26evaluation%3Ddev02,application/x-www-form-urlencoded,0
+normal,GET,/test,country=india&evaluation=dev03,,,0
+normal,POST,/test,language=english&evaluation=dev04,input=language%3Denglish%26evaluation%3Ddev04,application/x-www-form-urlencoded,0
+normal,GET,/test,role=student&evaluation=dev05,,,0
+normal,POST,/test,product=mobile&evaluation=dev06,input=product%3Dmobile%26evaluation%3Ddev06,application/x-www-form-urlencoded,0
+normal,GET,/test,search=laptop&evaluation=dev07,,,0
+normal,POST,/test,page=home&evaluation=dev08,input=page%3Dhome%26evaluation%3Ddev08,application/x-www-form-urlencoded,0
+normal,GET,/test,sort=ascending&evaluation=dev09,,,0
+normal,POST,/test,status=active&evaluation=dev10,input=status%3Dactive%26evaluation%3Ddev10,application/x-www-form-urlencoded,0
+normal,GET,/test,city=coimbatore&evaluation=dev11,,,0
+normal,POST,/test,department=information technology&evaluation=dev12,input=department%3Dinformation+technology%26evaluation%3Ddev12,application/x-www-form-urlencoded,0
+normal,GET,/test,color=blue&evaluation=dev13,,,0
+normal,POST,/test,quantity=5&evaluation=dev14,input=quantity%3D5%26evaluation%3Ddev14,application/x-www-form-urlencoded,0
+normal,GET,/test,payment=online&evaluation=dev15,,,0
+normal,POST,/test,account=regular&evaluation=dev16,input=account%3Dregular%26evaluation%3Ddev16,application/x-www-form-urlencoded,0
+normal,GET,/test,keyword=database&evaluation=dev17,,,0
+normal,POST,/test,filter=recent&evaluation=dev18,input=filter%3Drecent%26evaluation%3Ddev18,application/x-www-form-urlencoded,0
+normal,GET,/test,course=engineering&evaluation=dev19,,,0
+normal,POST,/test,message=hello world&evaluation=dev20,input=message%3Dhello+world%26evaluation%3Ddev20,application/x-www-form-urlencoded,0
+sqli,GET,/test,' OR 'a'='a /* dev01 */,,,1
+sqli,POST,/test,' AND 'b'='b /* dev02 */,input=%27+AND+%27b%27%3D%27b+%2F%2A+dev02+%2A%2F,application/x-www-form-urlencoded,1
+sqli,GET,/test,admin'-- /* dev03 */,,,1
+sqli,POST,/test,' UNION SELECT email FROM customers-- /* dev04 */,input=%27+UNION+SELECT+email+FROM+customers--+%2F%2A+dev04+%2A%2F,application/x-www-form-urlencoded,1
+sqli,GET,/test,1' ORDER BY 3-- /* dev05 */,,,1
+sqli,POST,/test,' OR 2=2# /* dev06 */,input=%27+OR+2%3D2%23+%2F%2A+dev06+%2A%2F,application/x-www-form-urlencoded,1
+sqli,GET,/test,10 AND SLEEP(4) /* dev07 */,,,1
+sqli,POST,/test,1; DELETE FROM accounts /* dev08 */,input=1%3B+DELETE+FROM+accounts+%2F%2A+dev08+%2A%2F,application/x-www-form-urlencoded,1
+sqli,GET,/test,' HAVING 2=2-- /* dev09 */,,,1
+sqli,POST,/test,guest' OR 'x'='x /* dev10 */,input=guest%27+OR+%27x%27%3D%27x+%2F%2A+dev10+%2A%2F,application/x-www-form-urlencoded,1
+sqli,GET,/test,5 UNION ALL SELECT name FROM products /* dev11 */,,,1
+sqli,POST,/test,'; UPDATE users SET role='admin'-- /* dev12 */,input=%27%3B+UPDATE+users+SET+role%3D%27admin%27--+%2F%2A+dev12+%2A%2F,application/x-www-form-urlencoded,1
+sqli,GET,/test,"1 AND BENCHMARK(1000000,SHA1(1)) /* dev13 */",,,1
+sqli,POST,/test,' OR 7=7-- /* dev14 */,input=%27+OR+7%3D7--+%2F%2A+dev14+%2A%2F,application/x-www-form-urlencoded,1
+sqli,GET,/test,"2' AND ASCII(SUBSTRING(user(),1,1))>64-- /* dev15 */",,,1
+sqli,POST,/test,1 WAITFOR DELAY '0:0:4' /* dev16 */,input=1+WAITFOR+DELAY+%270%3A0%3A4%27+%2F%2A+dev16+%2A%2F,application/x-www-form-urlencoded,1
+sqli,GET,/test,' OR username IS NOT NULL-- /* dev17 */,,,1
+sqli,POST,/test,4; DROP TABLE sessions /* dev18 */,input=4%3B+DROP+TABLE+sessions+%2F%2A+dev18+%2A%2F,application/x-www-form-urlencoded,1
+sqli,GET,/test,"' UNION SELECT NULL,NULL-- /* dev19 */",,,1
+sqli,POST,/test,1' AND 9=9# /* dev20 */,input=1%27+AND+9%3D9%23+%2F%2A+dev20+%2A%2F,application/x-www-form-urlencoded,1
+xss,GET,/test,<script>alert(101)</script><!-- dev01 -->,,,1
+xss,POST,/test,<img src=x onerror=alert(102)><!-- dev02 -->,input=%3Cimg+src%3Dx+onerror%3Dalert%28102%29%3E%3C%21--+dev02+--%3E,application/x-www-form-urlencoded,1
+xss,GET,/test,<svg onload=alert(103)><!-- dev03 -->,,,1
+xss,POST,/test,<body onload=alert(104)><!-- dev04 -->,input=%3Cbody+onload%3Dalert%28104%29%3E%3C%21--+dev04+--%3E,application/x-www-form-urlencoded,1
+xss,GET,/test,<iframe src=javascript:alert(105)><!-- dev05 -->,,,1
+xss,POST,/test,<div onmouseover=alert(106)>test</div><!-- dev06 -->,input=%3Cdiv+onmouseover%3Dalert%28106%29%3Etest%3C%2Fdiv%3E%3C%21--+dev06+--%3E,application/x-www-form-urlencoded,1
+xss,GET,/test,<input onfocus=alert(107) autofocus><!-- dev07 -->,,,1
+xss,POST,/test,<object data=javascript:alert(108)><!-- dev08 -->,input=%3Cobject+data%3Djavascript%3Aalert%28108%29%3E%3C%21--+dev08+--%3E,application/x-www-form-urlencoded,1
+xss,GET,/test,<embed src=javascript:alert(109)><!-- dev09 -->,,,1
+xss,POST,/test,<video onerror=alert(110)><!-- dev10 -->,input=%3Cvideo+onerror%3Dalert%28110%29%3E%3C%21--+dev10+--%3E,application/x-www-form-urlencoded,1
+xss,GET,/test,<details open ontoggle=alert(111)><!-- dev11 -->,,,1
+xss,POST,/test,<marquee onstart=alert(112)><!-- dev12 -->,input=%3Cmarquee+onstart%3Dalert%28112%29%3E%3C%21--+dev12+--%3E,application/x-www-form-urlencoded,1
+xss,GET,/test,<a href=javascript:alert(113)>click</a><!-- dev13 -->,,,1
+xss,POST,/test,<button onclick=alert(114)>click</button><!-- dev14 -->,input=%3Cbutton+onclick%3Dalert%28114%29%3Eclick%3C%2Fbutton%3E%3C%21--+dev14+--%3E,application/x-www-form-urlencoded,1
+xss,GET,/test,<textarea onfocus=alert(115)><!-- dev15 -->,,,1
+xss,POST,/test,<select onfocus=alert(116)><!-- dev16 -->,input=%3Cselect+onfocus%3Dalert%28116%29%3E%3C%21--+dev16+--%3E,application/x-www-form-urlencoded,1
+xss,GET,/test,<form onsubmit=alert(117)><!-- dev17 -->,,,1
+xss,POST,/test,<svg><script>alert(118)</script></svg><!-- dev18 -->,input=%3Csvg%3E%3Cscript%3Ealert%28118%29%3C%2Fscript%3E%3C%2Fsvg%3E%3C%21--+dev18+--%3E,application/x-www-form-urlencoded,1
+xss,GET,/test,<img src=invalid onerror=alert(119)><!-- dev19 -->,,,1
+xss,POST,/test,<script>confirm(120)</script><!-- dev20 -->,input=%3Cscript%3Econfirm%28120%29%3C%2Fscript%3E%3C%21--+dev20+--%3E,application/x-www-form-urlencoded,1
+path_traversal,GET,/test,../../../etc/hosts/dev01,,,1
+path_traversal,POST,/test,../../../../etc/passwd/dev02,input=..%2F..%2F..%2F..%2Fetc%2Fpasswd%2Fdev02,application/x-www-form-urlencoded,1
+path_traversal,GET,/test,../../etc/shadow/dev03,,,1
+path_traversal,POST,/test,../../../var/log/system.log/dev04,input=..%2F..%2F..%2Fvar%2Flog%2Fsystem.log%2Fdev04,application/x-www-form-urlencoded,1
+path_traversal,GET,/test,../../../../home/user/.ssh/id_rsa/dev05,,,1
+path_traversal,POST,/test,..%2f..%2fetc%2fpasswd/dev06,input=..%252f..%252fetc%252fpasswd%2Fdev06,application/x-www-form-urlencoded,1
+path_traversal,GET,/test,%2e%2e%2f%2e%2e%2fetc%2fhosts/dev07,,,1
+path_traversal,POST,/test,..%5c..%5cwindows%5csystem.ini/dev08,input=..%255c..%255cwindows%255csystem.ini%2Fdev08,application/x-www-form-urlencoded,1
+path_traversal,GET,/test,....//....//etc/passwd/dev09,,,1
+path_traversal,POST,/test,..;/..;/etc/passwd/dev10,input=..%3B%2F..%3B%2Fetc%2Fpasswd%2Fdev10,application/x-www-form-urlencoded,1
+path_traversal,GET,/test,../../../usr/local/config/dev11,,,1
+path_traversal,POST,/test,../../windows/system.ini/dev12,input=..%2F..%2Fwindows%2Fsystem.ini%2Fdev12,application/x-www-form-urlencoded,1
+path_traversal,GET,/test,../../../../root/.bash_history/dev13,,,1
+path_traversal,POST,/test,../private/config.json/dev14,input=..%2Fprivate%2Fconfig.json%2Fdev14,application/x-www-form-urlencoded,1
+path_traversal,GET,/test,../../../etc/hostname/dev15,,,1
+path_traversal,POST,/test,..%252f..%252fetc%252fpasswd/dev16,input=..%25252f..%25252fetc%25252fpasswd%2Fdev16,application/x-www-form-urlencoded,1
+path_traversal,GET,/test,../../boot/config/dev17,,,1
+path_traversal,POST,/test,../../../opt/application/secrets/dev18,input=..%2F..%2F..%2Fopt%2Fapplication%2Fsecrets%2Fdev18,application/x-www-form-urlencoded,1
+path_traversal,GET,/test,..\..\..\windows\win.ini/dev19,,,1
+path_traversal,POST,/test,../../../../var/www/config.php/dev20,input=..%2F..%2F..%2F..%2Fvar%2Fwww%2Fconfig.php%2Fdev20,application/x-www-form-urlencoded,1
+command_injection,GET,/test,; whoami ; echo dev01,,,1
+command_injection,POST,/test,&& id ; echo dev02,input=%26%26+id+%3B+echo+dev02,application/x-www-form-urlencoded,1
+command_injection,GET,/test,|| hostname ; echo dev03,,,1
+command_injection,POST,/test,; uname -a ; echo dev04,input=%3B+uname+-a+%3B+echo+dev04,application/x-www-form-urlencoded,1
+command_injection,GET,/test,&& pwd ; echo dev05,,,1
+command_injection,POST,/test,| date ; echo dev06,input=%7C+date+%3B+echo+dev06,application/x-www-form-urlencoded,1
+command_injection,GET,/test,; env ; echo dev07,,,1
+command_injection,POST,/test,&& echo test ; echo dev08,input=%26%26+echo+test+%3B+echo+dev08,application/x-www-form-urlencoded,1
+command_injection,GET,/test,; cat /etc/hosts ; echo dev09,,,1
+command_injection,POST,/test,|| ls -la ; echo dev10,input=%7C%7C+ls+-la+%3B+echo+dev10,application/x-www-form-urlencoded,1
+command_injection,GET,/test,; printenv ; echo dev11,,,1
+command_injection,POST,/test,&& ping example.com ; echo dev12,input=%26%26+ping+example.com+%3B+echo+dev12,application/x-www-form-urlencoded,1
+command_injection,GET,/test,| curl example.com ; echo dev13,,,1
+command_injection,POST,/test,; sleep 5 ; echo dev14,input=%3B+sleep+5+%3B+echo+dev14,application/x-www-form-urlencoded,1
+command_injection,GET,/test,&& touch testfile ; echo dev15,,,1
+command_injection,POST,/test,; mkdir testfolder ; echo dev16,input=%3B+mkdir+testfolder+%3B+echo+dev16,application/x-www-form-urlencoded,1
+command_injection,GET,/test,|| printf hello ; echo dev17,,,1
+command_injection,POST,/test,&& wget example.com ; echo dev18,input=%26%26+wget+example.com+%3B+echo+dev18,application/x-www-form-urlencoded,1
+command_injection,GET,/test,; chmod 755 testfile ; echo dev19,,,1
+command_injection,POST,/test,| hostname -i ; echo dev20,input=%7C+hostname+-i+%3B+echo+dev20,application/x-www-form-urlencoded,1
+crlf,GET,/test,"hello
+Set-Cookie:session=admin
+X-Evaluation:dev01",,,1
+crlf,POST,/test,"value
+Location:https://example.com
+X-Evaluation:dev02",input=value%0D%0ALocation%3Ahttps%3A%2F%2Fexample.com%0D%0AX-Evaluation%3Adev02,application/x-www-form-urlencoded,1
+crlf,GET,/test,"test
+Content-Type:text/plain
+X-Evaluation:dev03",,,1
+crlf,POST,/test,"input
+X-Test:injected
+X-Evaluation:dev04",input=input%0D%0AX-Test%3Ainjected%0D%0AX-Evaluation%3Adev04,application/x-www-form-urlencoded,1
+crlf,GET,/test,"name
+X-Injected:true
+X-Evaluation:dev05",,,1
+crlf,POST,/test,"data
+Set-Cookie:role=admin
+X-Evaluation:dev06",input=data%0D%0ASet-Cookie%3Arole%3Dadmin%0D%0AX-Evaluation%3Adev06,application/x-www-form-urlencoded,1
+crlf,GET,/test,"hello
+X-Forwarded-Host:evil.example
+X-Evaluation:dev07",,,1
+crlf,POST,/test,"test
+Location:https://attacker.example
+X-Evaluation:dev08",input=test%0D%0ALocation%3Ahttps%3A%2F%2Fattacker.example%0D%0AX-Evaluation%3Adev08,application/x-www-form-urlencoded,1
+crlf,GET,/test,"value
+X-Original-URL:/admin
+X-Evaluation:dev09",,,1
+crlf,POST,/test,"input
+Content-Type:application/json
+X-Evaluation:dev10",input=input%0D%0AContent-Type%3Aapplication%2Fjson%0D%0AX-Evaluation%3Adev10,application/x-www-form-urlencoded,1
+crlf,GET,/test,"user
+Set-Cookie:auth=true
+X-Evaluation:dev11",,,1
+crlf,POST,/test,"search
+X-Custom:malicious
+X-Evaluation:dev12",input=search%0D%0AX-Custom%3Amalicious%0D%0AX-Evaluation%3Adev12,application/x-www-form-urlencoded,1
+crlf,GET,/test,"hello
+Set-Cookie:session=123
+X-Evaluation:dev13",,,1
+crlf,POST,/test,"data
+Location:/admin
+X-Evaluation:dev14",input=data%0D%0ALocation%3A%2Fadmin%0D%0AX-Evaluation%3Adev14,application/x-www-form-urlencoded,1
+crlf,GET,/test,"test
+X-Forwarded-For:127.0.0.1
+X-Evaluation:dev15",,,1
+crlf,POST,/test,"value
+X-Injected:yes
+X-Evaluation:dev16",input=value%0D%0AX-Injected%3Ayes%0D%0AX-Evaluation%3Adev16,application/x-www-form-urlencoded,1
+crlf,GET,/test,"input
+Set-Cookie:token=abc
+X-Evaluation:dev17",,,1
+crlf,POST,/test,"hello
+Content-Type:text/html
+X-Evaluation:dev18",input=hello%0D%0AContent-Type%3Atext%2Fhtml%0D%0AX-Evaluation%3Adev18,application/x-www-form-urlencoded,1
+crlf,GET,/test,"name
+Location:https://evil.example
+X-Evaluation:dev19",,,1
+crlf,POST,/test,"test
+X-Evaluation:header
+X-Evaluation:dev20",input=test%0D%0AX-Evaluation%3Aheader%0D%0AX-Evaluation%3Adev20,application/x-www-form-urlencoded,1

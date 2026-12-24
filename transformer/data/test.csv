@@ -1,0 +1,56 @@
+text,label,category
+"PUT /api/profile {""city"":""Chennai""}",0,normal
+GET /settings?section=privacy HTTP/1.1,0,normal
+GET /api/settings HTTP/1.1,0,normal
+GET /favicon.ico HTTP/1.1,0,normal
+<script>alert(document.domain)</script>,1,xss
+../../proc/self/environ,1,path_traversal
+<img src=x onerror=alert(1)>,1,xss
+<input onmouseover=alert(1)>,1,xss
+%3Ca%20href%3D%22javascript%3Aalert(1)%22%3EClick%3C%2Fa%3E,1,xss
+| cat /etc/hosts,1,command_injection
+%2527%2520OR%25201%253D1,1,sqli
+%26%26%20id,1,command_injection
+1 OR 1=1,1,sqli
+/%2f%2e%2e%0d%0aSet-Cookie:crlf=injection,1,crlf
+/%25250d%25250aX-Test:injected,1,crlf
+/etc/shadow,1,path_traversal
+1 AND 1=2,1,sqli
+GET /api/products/101 HTTP/1.1,0,normal
+<svg><script>alert(1)</script></svg>,1,xss
+| whoami,1,command_injection
+GET /products?min_price=100&max_price=5000 HTTP/1.1,0,normal
+GET /orders HTTP/1.1,0,normal
+POST /register username=arun&email=arun@example.com,0,normal
+..%5c..%5cwindows%5cwin.ini,1,path_traversal
+${PATH},1,command_injection
+POST /search query=laptop,0,normal
+"' AND BENCHMARK(5000000,MD5(1)) --",1,sqli
+&& echo test,1,command_injection
+/%0d%0aX-Test:injected,1,crlf
+/%0d%0aX-Forwarded-For:127.0.0.1,1,crlf
+' AND (SELECT COUNT(*) FROM users)>0 --,1,sqli
+"PUT /api/users/102 {""name"":""Arun""}",0,normal
+`id`,1,command_injection
+../config/database.yml,1,path_traversal
+GET /assets/css/style.css HTTP/1.1,0,normal
+"<object data=""javascript:alert(1)""></object>",1,xss
+"POST /api/preferences {""notifications"":true}",0,normal
+%27%20UNION%20SELECT%20NULL--,1,sqli
+|| cat /etc/hosts,1,command_injection
+GET /login HTTP/1.1,0,normal
+GET /api/status HTTP/1.1,0,normal
+$(whoami),1,command_injection
+GET /search?q=wireless+mouse HTTP/1.1,0,normal
+/%23%0d%0aSet-Cookie:crlf=injection,1,crlf
+%60whoami%60,1,command_injection
+<svg/onload=alert(1)>,1,xss
+| ls,1,command_injection
+GET /employees?active=true HTTP/1.1,0,normal
+"' AND ASCII(SUBSTRING(database(),1,1))>64 --",1,sqli
+1' ORDER BY 1--,1,sqli
+; curl https://example.com,1,command_injection
+"<svg onload=""alert(1)"">",1,xss
+' OR SLEEP(5) --,1,sqli
+%27%20AND%201%3D2--,1,sqli
+"POST /api/preferences {""theme"":""dark"",""language"":""en""}",0,normal

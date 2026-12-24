@@ -1,0 +1,32 @@
+{
+  "dataset": "data/csic_database.csv",
+  "model": "LinearSVC",
+  "features": "query parameter names and values, plus request body",
+  "ngram_range": [
+    2,
+    6
+  ],
+  "C": 2.0,
+  "test_split": "StratifiedGroupKFold, fold 1 of 5, random_state=42",
+  "unique_payload_label_pairs": 23759,
+  "unique_payload_groups": 23731,
+  "conflicting_payload_groups": 28,
+  "training_samples": 19002,
+  "test_samples": 4757,
+  "training_payload_groups": 18983,
+  "test_payload_groups": 4748,
+  "accuracy": 0.9852848433886904,
+  "precision": 0.9989015012815818,
+  "recall": 0.9760286225402505,
+  "f1": 0.9873326094824466,
+  "confusion_matrix": [
+    [
+      1959,
+      3
+    ],
+    [
+      67,
+      2728
+    ]
+  ]
+}
