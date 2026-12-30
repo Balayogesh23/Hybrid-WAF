@@ -69,7 +69,7 @@ print("Using device:", device)
 # 3. CONFIGURATION
 # ==========================================
 
-BLOCK_THRESHOLD = 8
+BLOCK_THRESHOLD = 5
 ML_SCORE = 5
 
 

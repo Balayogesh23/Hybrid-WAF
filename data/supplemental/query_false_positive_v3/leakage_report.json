@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "seed": 20261230,
+  "cross_partition_overlap": {
+    "svm": {
+      "train::validation": [],
+      "train::locked_test": [],
+      "validation::locked_test": []
+    },
+    "distilbert": {
+      "train::validation": [],
+      "train::locked_test": [],
+      "validation::locked_test": []
+    }
+  },
+  "template_leakage": [],
+  "scenario_leakage": [],
+  "csic_overlap": [],
+  "v2_overlap": [],
+  "historical": {
+    "checked_csv_rows": 9349,
+    "approved_exception": {
+      "exact_svm_representation": "mobile",
+      "sha256": "d524c1a0811da49592f841085cc0063eb62b3001252a94542795d1ca9824a941",
+      "allowed": true,
+      "documented_in": "evaluation_report/query_supplement_v3/historical_dataset_usage_audit.md"
+    },
+    "exception_matches": [
+      {
+        "representation": "mobile",
+        "representation_sha256": "d524c1a0811da49592f841085cc0063eb62b3001252a94542795d1ca9824a941"
+      }
+    ],
+    "other_overlap": []
+  },
+  "exact_regression_cases": {
+    "hello_world_standalone": {
+      "svm": "hello world",
+      "svm_sha256": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+      "distilbert": "hello world /test post",
+      "distilbert_sha256": "e6ee616c0549070fe6d9592003428b93e302983b0e43a0edeeb118dedc2797dd",
+      "partition": "locked_test"
+    },
+    "hello_world_message": {
+      "svm": "text=hello world&source=web",
+      "svm_sha256": "d4fffa82f5688036c34fa4b1a1cae9a4d5b8dc347f09b7d6aea5591070632006",
+      "distilbert": "text=hello world&source=web /message post",
+      "distilbert_sha256": "b04a2d173d516673cbc487fd0e0a4d019516a4eb354a03b51d15116349602f39",
+      "partition": "locked_test"
+    },
+    "login_credentials": {
+      "svm": "username=john&password=secret",
+      "svm_sha256": "ddf3f2d2acc5926a730fe1263174af7293251f3bef247db0be98c554c029201e",
+      "distilbert": "username=john&password=secret /login post",
+      "distilbert_sha256": "fc12d31936717ae1e893adf08c14968d73c49c48d70d722ddc91b96b36162c12",
+      "partition": "locked_test"
+    },
+    "mobile_standalone": {
+      "svm": "mobile",
+      "svm_sha256": "d524c1a0811da49592f841085cc0063eb62b3001252a94542795d1ca9824a941",
+      "distilbert": "mobile /test post",
+      "distilbert_sha256": "a8f070512a0fcf570821f1cc43796742635d9578f3fff7153b4aa9eac37bb58f",
+      "partition": "locked_test"
+    },
+    "mobile_search": {
+      "svm": "q=mobile",
+      "svm_sha256": "04d803a8640522648b83cef06982b2f5bec8b0e91b4011a36cbe3d3c3c9412a3",
+      "distilbert": "q=mobile /search get",
+      "distilbert_sha256": "40f6c03a07b0131324ab98cd07b8fd4b4d2d05d81bd5bcf306bc5892dd13aefe",
+      "partition": "locked_test"
+    },
+    "john_standalone": {
+      "svm": "john",
+      "svm_sha256": "96d9632f363564cc3032521409cf22a852f2032eec099ed5967c0d000cec607a",
+      "distilbert": "john /test post",
+      "distilbert_sha256": "3254f90b85e94de1e79d5c9252ac743424b4783ef0490cce302ea92573e429e1",
+      "partition": "locked_test"
+    },
+    "john_profile": {
+      "svm": "name=john",
+      "svm_sha256": "a4d41b9a2d0e20cc42720d195ad4bf7aae5a10b9b3d43667ccb490a0d6a52063",
+      "distilbert": "name=john /profile get",
+      "distilbert_sha256": "7e6baf3027b959e2d133bc2777bbb24066bb84c328ccb4fd16afa8e0de75f248",
+      "partition": "locked_test"
+    }
+  },
+  "problems": []
+}

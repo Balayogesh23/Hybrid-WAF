@@ -1,6 +1,7 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
 venv/
 .venv/
 
@@ -15,3 +16,21 @@ venv/
 
 # OS
 .DS_Store
+
+# Model training checkpoints and optimizer states
+**/checkpoint-*/
+**/optimizer.pt
+**/scheduler.pt
+**/rng_state.pth
+**/training_args.bin
+
+# Temporary and backup files
+*.bak
+*.tmp
+*_backup.py
+
+# Model weights - keep locally, do not upload
+*.safetensors
+*.pt
+*.pth
+pytorch_model.bin

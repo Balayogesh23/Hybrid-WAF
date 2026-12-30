@@ -1,0 +1,68 @@
+{
+  "dataset": "CSIC training fold plus query_false_positive_v2 train partition",
+  "model": "LinearSVC",
+  "features": "query parameter names and values, plus request body",
+  "ngram_range": [
+    2,
+    6
+  ],
+  "C": 2.0,
+  "class_weight": "balanced",
+  "seed": 42,
+  "csic_training_samples": 19002,
+  "csic_held_out_samples_excluded_from_fit": 4757,
+  "csic_held_out_unique_payload_groups_excluded_from_fit": 4748,
+  "supplement_train_samples": 720,
+  "supplement_validation_samples": 240,
+  "supplement_locked_test_samples": 240,
+  "validation_metrics": {
+    "samples": 240,
+    "benign": 120,
+    "malicious": 120,
+    "tp": 120,
+    "tn": 120,
+    "fp": 0,
+    "fn": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        120,
+        0
+      ],
+      [
+        0,
+        120
+      ]
+    ]
+  },
+  "locked_test_metrics": {
+    "samples": 240,
+    "benign": 120,
+    "malicious": 120,
+    "tp": 114,
+    "tn": 118,
+    "fp": 2,
+    "fn": 6,
+    "accuracy": 0.9666666666666667,
+    "precision": 0.9827586206896551,
+    "recall": 0.95,
+    "f1": 0.9661016949152542,
+    "false_positive_rate": 0.016666666666666666,
+    "confusion_matrix": [
+      [
+        118,
+        2
+      ],
+      [
+        6,
+        114
+      ]
+    ]
+  },
+  "supplement_csic_input_overlap_count": 0,
+  "test_partition_used_for_selection": false
+}

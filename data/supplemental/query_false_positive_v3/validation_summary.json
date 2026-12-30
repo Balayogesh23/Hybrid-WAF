@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "partition_counts": {
+    "train": {
+      "requests": 1080,
+      "scenario_groups": 540,
+      "benign": 540,
+      "malicious": 540
+    },
+    "validation": {
+      "requests": 360,
+      "scenario_groups": 180,
+      "benign": 180,
+      "malicious": 180
+    },
+    "locked_test": {
+      "requests": 360,
+      "scenario_groups": 180,
+      "benign": 180,
+      "malicious": 180
+    }
+  },
+  "total_rows": 1800,
+  "total_benign": 900,
+  "total_malicious": 900,
+  "all_schema_columns_present": true,
+  "locked_scenario_groups": 180,
+  "exact_cases_locked_only": true,
+  "duplicate_count": 0,
+  "label_conflict_count": 0,
+  "template_leakage_count": 0,
+  "csic_overlap_count": 0,
+  "v2_overlap_count": 0,
+  "historical_exception_count": 1,
+  "historical_overlap_other_count": 0,
+  "problems": []
+}

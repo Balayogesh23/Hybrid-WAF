@@ -1,0 +1,743 @@
+{
+  "candidate_dir": "/Users/applew/Downloads/waf/transformer/candidate_models/query_supplement_v2",
+  "supplement_dir": "/Users/applew/Downloads/waf/data/supplemental/query_false_positive_v2",
+  "threshold": 5,
+  "ml_score": 5,
+  "confusion_matrix_order": "[[TN, FP], [FN, TP]]",
+  "positive_class": "malicious (1)",
+  "threshold_or_fusion_changed": false,
+  "waf_source_modified": false,
+  "environment": {
+    "platform": "macOS-26.2-arm64-arm-64bit",
+    "python": "3.11.9",
+    "torch": "2.15.0",
+    "scikit_learn": "1.7.2",
+    "transformers": "5.27.0",
+    "device": "mps"
+  },
+  "dataset_sha256": {
+    "train.csv": "cda0e5edb50d47f7217d2fc84ff2758c8f680f1474ca0d4051f6af87907dcf71",
+    "validation.csv": "e0a6138a054329abda003a6432c0b81a184c143cd28b2af060aa9f3e9fe1161d",
+    "locked_test.csv": "e4fa2856da6ad3a1ce4ebc88211af3f18c5eb1755b0bc36f535e38a8898eb8b8"
+  },
+  "supplement_manifest": {
+    "dataset_version": "query_false_positive_v2",
+    "seed": 20261225,
+    "dataset_type": "curated synthetic, paired benign/malicious request scenarios",
+    "label_mapping": {
+      "0": "benign",
+      "1": "malicious"
+    },
+    "split_method": "Template-family grouped split: templates 0-2 train, 3 validation, 4 locked test; all variants and request contexts for a template stay together.",
+    "counts": {
+      "train": {
+        "requests": 720,
+        "scenario_groups": 360,
+        "benign": 360,
+        "malicious": 360
+      },
+      "validation": {
+        "requests": 240,
+        "scenario_groups": 120,
+        "benign": 120,
+        "malicious": 120
+      },
+      "locked_test": {
+        "requests": 240,
+        "scenario_groups": 120,
+        "benign": 120,
+        "malicious": 120
+      }
+    },
+    "unique_svm_inputs": 1200,
+    "unique_distilbert_inputs": 1200,
+    "csic_input_overlap_count": 0,
+    "line_corpus_exact_overlap_count": 0,
+    "historical_csv_files_checked": 29,
+    "historical_csv_input_overlap_count": 0,
+    "targeted_benign_regression_cases": [
+      {
+        "request_id": "QSUP-000641",
+        "scenario_group": "profile_name:sql_injection:4:0",
+        "URL": "/profile?name=Rowan+Patel"
+      },
+      {
+        "request_id": "QSUP-000041",
+        "scenario_group": "products_id:sql_injection:4:0",
+        "URL": "/products?id=920001"
+      },
+      {
+        "request_id": "QSUP-000341",
+        "scenario_group": "search_q:sql_injection:4:0",
+        "URL": "/search?q=compact+projector+under+twenty+inches"
+      },
+      {
+        "request_id": "QSUP-000941",
+        "scenario_group": "products_category:sql_injection:4:0",
+        "URL": "/products?category=connected+home+starter+bundle"
+      }
+    ],
+    "excluded_known_cases": [
+      {
+        "request": "/products?category=electronics",
+        "reason": "Exact normalized input already appears in existing historical CSV datasets and is excluded to prevent overlap."
+      }
+    ],
+    "limitations": [
+      "Synthetic labels and values require review against the target application's route contract.",
+      "The locked test measures this curated request distribution, not production prevalence."
+    ]
+  },
+  "candidate_training_reports": {
+    "svm": {
+      "dataset": "CSIC training fold plus query_false_positive_v2 train partition",
+      "model": "LinearSVC",
+      "features": "query parameter names and values, plus request body",
+      "ngram_range": [
+        2,
+        6
+      ],
+      "C": 2.0,
+      "class_weight": "balanced",
+      "seed": 42,
+      "csic_training_samples": 19002,
+      "csic_held_out_samples_excluded_from_fit": 4757,
+      "csic_held_out_unique_payload_groups_excluded_from_fit": 4748,
+      "supplement_train_samples": 720,
+      "supplement_validation_samples": 240,
+      "supplement_locked_test_samples": 240,
+      "validation_metrics": {
+        "samples": 240,
+        "benign": 120,
+        "malicious": 120,
+        "tp": 120,
+        "tn": 120,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            120,
+            0
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      },
+      "locked_test_metrics": {
+        "samples": 240,
+        "benign": 120,
+        "malicious": 120,
+        "tp": 114,
+        "tn": 118,
+        "fp": 2,
+        "fn": 6,
+        "accuracy": 0.9666666666666667,
+        "precision": 0.9827586206896551,
+        "recall": 0.95,
+        "f1": 0.9661016949152542,
+        "false_positive_rate": 0.016666666666666666,
+        "confusion_matrix": [
+          [
+            118,
+            2
+          ],
+          [
+            6,
+            114
+          ]
+        ]
+      },
+      "supplement_csic_input_overlap_count": 0,
+      "test_partition_used_for_selection": false
+    },
+    "distilbert": {
+      "dataset": "CSIC training fold plus query_false_positive_v2 train partition",
+      "base_model": "distilbert/distilbert-base-uncased",
+      "fine_tuning_epochs": 3,
+      "max_sequence_length": 128,
+      "seed": 42,
+      "training_samples": 15765,
+      "csic_training_samples": 15045,
+      "csic_validation_test_samples_excluded_from_fit": 10032,
+      "csic_validation_test_unique_input_groups_excluded_from_fit": 10032,
+      "supplement_train_samples": 720,
+      "supplement_validation_samples": 240,
+      "supplement_locked_test_samples": 240,
+      "best_validation_f1": 1.0,
+      "validation_metrics": {
+        "samples": 240,
+        "benign": 120,
+        "malicious": 120,
+        "tp": 120,
+        "tn": 120,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            120,
+            0
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      },
+      "locked_test_metrics": {
+        "samples": 240,
+        "benign": 120,
+        "malicious": 120,
+        "tp": 120,
+        "tn": 120,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            120,
+            0
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      },
+      "confusion_matrix": [
+        [
+          120,
+          0
+        ],
+        [
+          0,
+          120
+        ]
+      ],
+      "classification_report": {
+        "Normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 120.0
+        },
+        "Malicious": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 120.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 240.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 240.0
+        }
+      },
+      "supplement_csic_input_overlap_count": 0,
+      "test_partition_used_for_selection": false
+    }
+  },
+  "systems": [
+    {
+      "name": "Active baseline",
+      "suites": [
+        {
+          "name": "Supplemental locked test",
+          "sample_count": 240,
+          "svm": {
+            "samples": 240,
+            "benign": 120,
+            "malicious": 120,
+            "tp": 120,
+            "tn": 0,
+            "fp": 120,
+            "fn": 0,
+            "accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "false_positive_rate": 1.0,
+            "confusion_matrix": [
+              [
+                0,
+                120
+              ],
+              [
+                0,
+                120
+              ]
+            ]
+          },
+          "distilbert_standalone": {
+            "samples": 240,
+            "benign": 120,
+            "malicious": 120,
+            "tp": 120,
+            "tn": 0,
+            "fp": 120,
+            "fn": 0,
+            "accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "false_positive_rate": 1.0,
+            "confusion_matrix": [
+              [
+                0,
+                120
+              ],
+              [
+                0,
+                120
+              ]
+            ]
+          },
+          "complete_hybrid": {
+            "samples": 240,
+            "benign": 120,
+            "malicious": 120,
+            "tp": 120,
+            "tn": 0,
+            "fp": 120,
+            "fn": 0,
+            "accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "false_positive_rate": 1.0,
+            "confusion_matrix": [
+              [
+                0,
+                120
+              ],
+              [
+                0,
+                120
+              ]
+            ]
+          },
+          "selective_distilbert": {
+            "invoked_requests": 140,
+            "invocation_rate": 0.5833333333333334,
+            "hybrid_blocked_after_invocation": 140,
+            "hybrid_allowed_after_invocation": 0
+          },
+          "targeted_benign_regression_cases": {
+            "samples": 4,
+            "blocked": 4,
+            "allowed": 0
+          },
+          "end_to_end_latency_ms": {
+            "requests_measured": 240,
+            "mean": 190.12466737090108,
+            "median": 192.75629199910327,
+            "minimum": 178.47370900199166,
+            "maximum": 265.7409589992312,
+            "p95": 202.35037499878672,
+            "method": "Local Flask test-client wall-clock duration for the full middleware and route response; model loading excluded; device synchronized."
+          }
+        },
+        {
+          "name": "Existing CSIC common holdout",
+          "sample_count": 1088,
+          "svm": {
+            "samples": 1088,
+            "benign": 436,
+            "malicious": 652,
+            "tp": 640,
+            "tn": 436,
+            "fp": 0,
+            "fn": 12,
+            "accuracy": 0.9889705882352942,
+            "precision": 1.0,
+            "recall": 0.9815950920245399,
+            "f1": 0.9907120743034056,
+            "false_positive_rate": 0.0,
+            "confusion_matrix": [
+              [
+                436,
+                0
+              ],
+              [
+                12,
+                640
+              ]
+            ]
+          },
+          "distilbert_standalone": {
+            "samples": 1088,
+            "benign": 436,
+            "malicious": 652,
+            "tp": 625,
+            "tn": 433,
+            "fp": 3,
+            "fn": 27,
+            "accuracy": 0.9724264705882353,
+            "precision": 0.9952229299363057,
+            "recall": 0.9585889570552147,
+            "f1": 0.9765625,
+            "false_positive_rate": 0.006880733944954129,
+            "confusion_matrix": [
+              [
+                433,
+                3
+              ],
+              [
+                27,
+                625
+              ]
+            ]
+          },
+          "complete_hybrid": {
+            "samples": 1088,
+            "benign": 436,
+            "malicious": 652,
+            "tp": 640,
+            "tn": 436,
+            "fp": 0,
+            "fn": 12,
+            "accuracy": 0.9889705882352942,
+            "precision": 1.0,
+            "recall": 0.9815950920245399,
+            "f1": 0.9907120743034056,
+            "false_positive_rate": 0.0,
+            "confusion_matrix": [
+              [
+                436,
+                0
+              ],
+              [
+                12,
+                640
+              ]
+            ]
+          },
+          "selective_distilbert": {
+            "invoked_requests": 457,
+            "invocation_rate": 0.42003676470588236,
+            "hybrid_blocked_after_invocation": 457,
+            "hybrid_allowed_after_invocation": 0
+          },
+          "targeted_benign_regression_cases": {
+            "samples": 0,
+            "blocked": 0,
+            "allowed": 0
+          },
+          "end_to_end_latency_ms": {
+            "requests_measured": 1088,
+            "mean": 193.27727057065778,
+            "median": 184.35179199877894,
+            "minimum": 180.47754199869814,
+            "maximum": 274.52787500078557,
+            "p95": 215.14625000054366,
+            "method": "Local Flask test-client wall-clock duration for the full middleware and route response; model loading excluded; device synchronized."
+          }
+        }
+      ],
+      "known_case_replay": [
+        {
+          "request_id": "known-products-id",
+          "request_path": "/products?id=10",
+          "actual_label": 0,
+          "svm_prediction": 1,
+          "distilbert_prediction": 1,
+          "selective_distilbert_invoked": true,
+          "hybrid_prediction": 1,
+          "final_http_status": 403
+        },
+        {
+          "request_id": "known-search-query",
+          "request_path": "/search?q=mobile",
+          "actual_label": 0,
+          "svm_prediction": 1,
+          "distilbert_prediction": 1,
+          "selective_distilbert_invoked": true,
+          "hybrid_prediction": 1,
+          "final_http_status": 403
+        },
+        {
+          "request_id": "known-profile-name",
+          "request_path": "/profile?name=John",
+          "actual_label": 0,
+          "svm_prediction": 1,
+          "distilbert_prediction": 1,
+          "selective_distilbert_invoked": true,
+          "hybrid_prediction": 1,
+          "final_http_status": 403
+        },
+        {
+          "request_id": "known-products-category",
+          "request_path": "/products?category=electronics",
+          "actual_label": 0,
+          "svm_prediction": 1,
+          "distilbert_prediction": 1,
+          "selective_distilbert_invoked": true,
+          "hybrid_prediction": 1,
+          "final_http_status": 403
+        }
+      ]
+    },
+    {
+      "name": "Supplement candidate",
+      "suites": [
+        {
+          "name": "Supplemental locked test",
+          "sample_count": 240,
+          "svm": {
+            "samples": 240,
+            "benign": 120,
+            "malicious": 120,
+            "tp": 114,
+            "tn": 118,
+            "fp": 2,
+            "fn": 6,
+            "accuracy": 0.9666666666666667,
+            "precision": 0.9827586206896551,
+            "recall": 0.95,
+            "f1": 0.9661016949152542,
+            "false_positive_rate": 0.016666666666666666,
+            "confusion_matrix": [
+              [
+                118,
+                2
+              ],
+              [
+                6,
+                114
+              ]
+            ]
+          },
+          "distilbert_standalone": {
+            "samples": 240,
+            "benign": 120,
+            "malicious": 120,
+            "tp": 120,
+            "tn": 120,
+            "fp": 0,
+            "fn": 0,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "confusion_matrix": [
+              [
+                120,
+                0
+              ],
+              [
+                0,
+                120
+              ]
+            ]
+          },
+          "complete_hybrid": {
+            "samples": 240,
+            "benign": 120,
+            "malicious": 120,
+            "tp": 120,
+            "tn": 118,
+            "fp": 2,
+            "fn": 0,
+            "accuracy": 0.9916666666666667,
+            "precision": 0.9836065573770492,
+            "recall": 1.0,
+            "f1": 0.9917355371900827,
+            "false_positive_rate": 0.016666666666666666,
+            "confusion_matrix": [
+              [
+                118,
+                2
+              ],
+              [
+                0,
+                120
+              ]
+            ]
+          },
+          "selective_distilbert": {
+            "invoked_requests": 28,
+            "invocation_rate": 0.11666666666666667,
+            "hybrid_blocked_after_invocation": 28,
+            "hybrid_allowed_after_invocation": 0
+          },
+          "targeted_benign_regression_cases": {
+            "samples": 4,
+            "blocked": 2,
+            "allowed": 2
+          },
+          "end_to_end_latency_ms": {
+            "requests_measured": 240,
+            "mean": 193.63405870826682,
+            "median": 190.89029200040386,
+            "minimum": 187.3181669980113,
+            "maximum": 238.50441700051306,
+            "p95": 214.38995900098234,
+            "method": "Local Flask test-client wall-clock duration for the full middleware and route response; model loading excluded; device synchronized."
+          }
+        },
+        {
+          "name": "Existing CSIC common holdout",
+          "sample_count": 1088,
+          "svm": {
+            "samples": 1088,
+            "benign": 436,
+            "malicious": 652,
+            "tp": 640,
+            "tn": 436,
+            "fp": 0,
+            "fn": 12,
+            "accuracy": 0.9889705882352942,
+            "precision": 1.0,
+            "recall": 0.9815950920245399,
+            "f1": 0.9907120743034056,
+            "false_positive_rate": 0.0,
+            "confusion_matrix": [
+              [
+                436,
+                0
+              ],
+              [
+                12,
+                640
+              ]
+            ]
+          },
+          "distilbert_standalone": {
+            "samples": 1088,
+            "benign": 436,
+            "malicious": 652,
+            "tp": 617,
+            "tn": 435,
+            "fp": 1,
+            "fn": 35,
+            "accuracy": 0.9669117647058824,
+            "precision": 0.9983818770226537,
+            "recall": 0.946319018404908,
+            "f1": 0.9716535433070866,
+            "false_positive_rate": 0.0022935779816513763,
+            "confusion_matrix": [
+              [
+                435,
+                1
+              ],
+              [
+                35,
+                617
+              ]
+            ]
+          },
+          "complete_hybrid": {
+            "samples": 1088,
+            "benign": 436,
+            "malicious": 652,
+            "tp": 640,
+            "tn": 436,
+            "fp": 0,
+            "fn": 12,
+            "accuracy": 0.9889705882352942,
+            "precision": 1.0,
+            "recall": 0.9815950920245399,
+            "f1": 0.9907120743034056,
+            "false_positive_rate": 0.0,
+            "confusion_matrix": [
+              [
+                436,
+                0
+              ],
+              [
+                12,
+                640
+              ]
+            ]
+          },
+          "selective_distilbert": {
+            "invoked_requests": 457,
+            "invocation_rate": 0.42003676470588236,
+            "hybrid_blocked_after_invocation": 457,
+            "hybrid_allowed_after_invocation": 0
+          },
+          "targeted_benign_regression_cases": {
+            "samples": 0,
+            "blocked": 0,
+            "allowed": 0
+          },
+          "end_to_end_latency_ms": {
+            "requests_measured": 1088,
+            "mean": 202.21593352940704,
+            "median": 193.66360399908444,
+            "minimum": 184.72791699969093,
+            "maximum": 280.74045900211786,
+            "p95": 223.9477920011268,
+            "method": "Local Flask test-client wall-clock duration for the full middleware and route response; model loading excluded; device synchronized."
+          }
+        }
+      ],
+      "known_case_replay": [
+        {
+          "request_id": "known-products-id",
+          "request_path": "/products?id=10",
+          "actual_label": 0,
+          "svm_prediction": 1,
+          "distilbert_prediction": 0,
+          "selective_distilbert_invoked": true,
+          "hybrid_prediction": 1,
+          "final_http_status": 403
+        },
+        {
+          "request_id": "known-search-query",
+          "request_path": "/search?q=mobile",
+          "actual_label": 0,
+          "svm_prediction": 1,
+          "distilbert_prediction": 0,
+          "selective_distilbert_invoked": true,
+          "hybrid_prediction": 1,
+          "final_http_status": 403
+        },
+        {
+          "request_id": "known-profile-name",
+          "request_path": "/profile?name=John",
+          "actual_label": 0,
+          "svm_prediction": 0,
+          "distilbert_prediction": 0,
+          "selective_distilbert_invoked": false,
+          "hybrid_prediction": 0,
+          "final_http_status": 404
+        },
+        {
+          "request_id": "known-products-category",
+          "request_path": "/products?category=electronics",
+          "actual_label": 0,
+          "svm_prediction": 0,
+          "distilbert_prediction": 0,
+          "selective_distilbert_invoked": false,
+          "hybrid_prediction": 0,
+          "final_http_status": 404
+        }
+      ]
+    }
+  ]
+}

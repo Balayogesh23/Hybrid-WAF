@@ -1,0 +1,5 @@
+request_id,request_path,actual_label,svm_prediction,distilbert_prediction,selective_distilbert_invoked,hybrid_prediction,final_http_status
+known-products-id,/products?id=10,0,1,0,True,1,403
+known-search-query,/search?q=mobile,0,1,0,True,1,403
+known-profile-name,/profile?name=John,0,0,0,False,0,404
+known-products-category,/products?category=electronics,0,0,0,False,0,404

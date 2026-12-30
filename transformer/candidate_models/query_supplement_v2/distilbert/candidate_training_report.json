@@ -1,0 +1,102 @@
+{
+  "dataset": "CSIC training fold plus query_false_positive_v2 train partition",
+  "base_model": "distilbert/distilbert-base-uncased",
+  "fine_tuning_epochs": 3,
+  "max_sequence_length": 128,
+  "seed": 42,
+  "training_samples": 15765,
+  "csic_training_samples": 15045,
+  "csic_validation_test_samples_excluded_from_fit": 10032,
+  "csic_validation_test_unique_input_groups_excluded_from_fit": 10032,
+  "supplement_train_samples": 720,
+  "supplement_validation_samples": 240,
+  "supplement_locked_test_samples": 240,
+  "best_validation_f1": 1.0,
+  "validation_metrics": {
+    "samples": 240,
+    "benign": 120,
+    "malicious": 120,
+    "tp": 120,
+    "tn": 120,
+    "fp": 0,
+    "fn": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        120,
+        0
+      ],
+      [
+        0,
+        120
+      ]
+    ]
+  },
+  "locked_test_metrics": {
+    "samples": 240,
+    "benign": 120,
+    "malicious": 120,
+    "tp": 120,
+    "tn": 120,
+    "fp": 0,
+    "fn": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        120,
+        0
+      ],
+      [
+        0,
+        120
+      ]
+    ]
+  },
+  "confusion_matrix": [
+    [
+      120,
+      0
+    ],
+    [
+      0,
+      120
+    ]
+  ],
+  "classification_report": {
+    "Normal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    },
+    "Malicious": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 240.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 240.0
+    }
+  },
+  "supplement_csic_input_overlap_count": 0,
+  "test_partition_used_for_selection": false
+}

@@ -1,3 +1,4 @@
+import argparse
 import csv
 import json
 import os
@@ -90,14 +91,20 @@ def load_csic_dataset():
     return payloads, labels
 
 
-def save_artifacts(model, vectorizer, metrics):
-    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+def save_artifacts(
+    model,
+    vectorizer,
+    metrics,
+    output_dir=MODEL_DIR,
+    report_filename="csic_training_report.json",
+):
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    with tempfile.TemporaryDirectory(dir=MODEL_DIR) as staging_directory:
+    with tempfile.TemporaryDirectory(dir=output_dir) as staging_directory:
         staging_path = Path(staging_directory)
         staged_model = staging_path / "payload_model.pkl"
         staged_vectorizer = staging_path / "payload_vectorizer.pkl"
-        staged_report = staging_path / "csic_training_report.json"
+        staged_report = staging_path / report_filename
 
         joblib.dump(model, staged_model)
         joblib.dump(vectorizer, staged_vectorizer)
@@ -106,12 +113,282 @@ def save_artifacts(model, vectorizer, metrics):
             encoding="utf-8",
         )
 
-        os.replace(staged_model, MODEL_DIR / "payload_model.pkl")
-        os.replace(staged_vectorizer, MODEL_DIR / "payload_vectorizer.pkl")
+        os.replace(staged_model, output_dir / "payload_model.pkl")
+        os.replace(staged_vectorizer, output_dir / "payload_vectorizer.pkl")
         os.replace(
             staged_report,
-            MODEL_DIR / "csic_training_report.json",
+            output_dir / report_filename,
         )
+
+
+def load_supplement_partitions(supplement_dirs):
+    if isinstance(supplement_dirs, Path):
+        supplement_dirs = [supplement_dirs]
+    else:
+        supplement_dirs = list(supplement_dirs)
+
+    partitions = {}
+    seen_payloads = {}
+    template_splits = {}
+
+    for split_name in ("train", "validation", "locked_test"):
+        payloads = []
+        labels = []
+        scenario_labels = defaultdict(set)
+
+        for supplement_dir in supplement_dirs:
+            dataset_path = supplement_dir / f"{split_name}.csv"
+
+            with dataset_path.open(encoding="utf-8-sig", newline="") as dataset_file:
+                reader = csv.DictReader(dataset_file)
+                required_columns = {
+                    "URL", "content", "classification",
+                    "scenario_group", "template_group",
+                }
+                missing_columns = required_columns.difference(reader.fieldnames or [])
+                if missing_columns:
+                    raise ValueError(
+                        f"{dataset_path} is missing columns: {sorted(missing_columns)}"
+                    )
+
+                for row_number, row in enumerate(reader, start=2):
+                    try:
+                        label = int(row["classification"])
+                    except (TypeError, ValueError) as error:
+                        raise ValueError(
+                            f"Invalid label at {dataset_path}:{row_number}"
+                        ) from error
+                    if label not in (0, 1):
+                        raise ValueError(
+                            f"Expected label 0 or 1 at {dataset_path}:{row_number}"
+                        )
+
+                    payload = extract_runtime_payload(row)
+                    if payload in seen_payloads:
+                        raise ValueError(
+                            f"Duplicate SVM input across supplemental partitions: "
+                            f"{seen_payloads[payload]} and {dataset_path}:{row_number}"
+                        )
+                    seen_payloads[payload] = f"{dataset_path}:{row_number}"
+
+                    template_group = row["template_group"]
+                    prior_split = template_splits.setdefault(template_group, split_name)
+                    if prior_split != split_name:
+                        raise ValueError(
+                            f"Template group {template_group} leaks across partitions"
+                        )
+
+                    payloads.append(payload)
+                    labels.append(label)
+                    scenario_labels[row["scenario_group"]].add(label)
+
+        if not payloads or set(labels) != {0, 1}:
+            raise ValueError(
+                f"{dataset_path} must contain both labels and at least one sample"
+            )
+        if any(group_labels != {0, 1} for group_labels in scenario_labels.values()):
+            raise ValueError(
+                f"Every matched scenario in {dataset_path} must contain both labels"
+            )
+
+        partitions[split_name] = (payloads, labels)
+
+    return partitions
+
+
+def classification_metrics(y_true, predictions):
+    matrix = confusion_matrix(y_true, predictions, labels=[0, 1])
+    tn, fp, fn, tp = (int(value) for value in matrix.ravel())
+    return {
+        "samples": len(y_true),
+        "benign": int(sum(label == 0 for label in y_true)),
+        "malicious": int(sum(label == 1 for label in y_true)),
+        "tp": tp,
+        "tn": tn,
+        "fp": fp,
+        "fn": fn,
+        "accuracy": accuracy_score(y_true, predictions),
+        "precision": precision_score(y_true, predictions, zero_division=0),
+        "recall": recall_score(y_true, predictions, zero_division=0),
+        "f1": f1_score(y_true, predictions, zero_division=0),
+        "false_positive_rate": fp / (fp + tn) if fp + tn else 0.0,
+        "confusion_matrix": matrix.tolist(),
+    }
+
+
+def train_supplement_candidate(supplement_dirs, output_dir):
+    if output_dir.exists():
+        raise FileExistsError(
+            f"Refusing to overwrite candidate artifacts at {output_dir}"
+        )
+    if isinstance(supplement_dirs, Path):
+        supplement_dirs = [supplement_dirs]
+    else:
+        supplement_dirs = list(supplement_dirs)
+
+    payloads, labels = load_csic_dataset()
+    splitter = StratifiedGroupKFold(
+        n_splits=5,
+        shuffle=True,
+        random_state=42,
+    )
+    train_indices, held_out_indices = next(
+        splitter.split(payloads, labels, groups=payloads)
+    )
+    csic_training_payloads = [payloads[index] for index in train_indices]
+    csic_training_labels = [labels[index] for index in train_indices]
+    csic_held_out_payloads = {payloads[index] for index in held_out_indices}
+
+    partitions = load_supplement_partitions(supplement_dirs)
+    supplement_inputs = {
+        payload
+        for partition_payloads, _ in partitions.values()
+        for payload in partition_payloads
+    }
+    csic_inputs = set(payloads)
+    if supplement_inputs & csic_inputs:
+        raise ValueError(
+            "Supplemental SVM features overlap the full CSIC input corpus"
+        )
+
+    train_payloads, train_labels = partitions["train"]
+    validation_payloads, validation_labels = partitions["validation"]
+    test_payloads, test_labels = partitions["locked_test"]
+    X_train = csic_training_payloads + train_payloads
+    y_train = csic_training_labels + train_labels
+    held_out_payload_set = csic_held_out_payloads
+    training_payload_set = set(X_train)
+    if held_out_payload_set & training_payload_set:
+        raise ValueError(
+            "CSIC SVM held-out payload leaked into candidate training"
+        )
+
+    vectorizer = TfidfVectorizer(
+        analyzer="char",
+        ngram_range=(2, 6),
+        sublinear_tf=True,
+    )
+    X_train_vectorized = vectorizer.fit_transform(X_train)
+    model = LinearSVC(
+        C=2.0,
+        class_weight="balanced",
+        random_state=42,
+    )
+    model.fit(X_train_vectorized, y_train)
+
+    supplement_source_counts = {}
+    supplement_validation_metrics = {}
+    supplement_locked_test_metrics = {}
+    for supplement_dir in supplement_dirs:
+        source_partitions = load_supplement_partitions([supplement_dir])
+        source_validation_payloads, source_validation_labels = (
+            source_partitions["validation"]
+        )
+        source_test_payloads, source_test_labels = (
+            source_partitions["locked_test"]
+        )
+        source_validation_predictions = model.predict(
+            vectorizer.transform(source_validation_payloads)
+        )
+        source_test_predictions = model.predict(
+            vectorizer.transform(source_test_payloads)
+        )
+        supplement_source_counts[str(supplement_dir.name)] = {
+            "train": {
+                "requests": len(source_partitions["train"][0]),
+                "benign": sum(
+                    label == 0 for label in source_partitions["train"][1]
+                ),
+                "malicious": sum(
+                    label == 1 for label in source_partitions["train"][1]
+                ),
+            },
+            "validation": {
+                "requests": len(source_partitions["validation"][0]),
+                "benign": sum(
+                    label == 0 for label in source_partitions["validation"][1]
+                ),
+                "malicious": sum(
+                    label == 1 for label in source_partitions["validation"][1]
+                ),
+            },
+            "locked_test": {
+                "requests": len(source_partitions["locked_test"][0]),
+                "benign": sum(
+                    label == 0 for label in source_partitions["locked_test"][1]
+                ),
+                "malicious": sum(
+                    label == 1 for label in source_partitions["locked_test"][1]
+                ),
+            },
+        }
+        supplement_validation_metrics[
+            supplement_dir.name
+        ] = classification_metrics(
+            source_validation_labels,
+            source_validation_predictions,
+        )
+        supplement_locked_test_metrics[
+            supplement_dir.name
+        ] = classification_metrics(
+            source_test_labels,
+            source_test_predictions,
+        )
+    validation_predictions = model.predict(
+        vectorizer.transform(validation_payloads)
+    )
+    test_predictions = model.predict(vectorizer.transform(test_payloads))
+    report = {
+        "dataset": (
+            "CSIC training fold plus "
+            + " + ".join(directory.name for directory in supplement_dirs)
+            + " train partitions"
+        ),
+        "model": "LinearSVC",
+        "features": "query parameter names and values, plus request body",
+        "ngram_range": [2, 6],
+        "C": 2.0,
+        "class_weight": "balanced",
+        "seed": 42,
+        "csic_training_samples": len(csic_training_payloads),
+        "csic_held_out_samples_excluded_from_fit": len(held_out_indices),
+        "csic_held_out_unique_payload_groups_excluded_from_fit": len(
+            csic_held_out_payloads
+        ),
+        "supplement_directories": [
+            str(directory.relative_to(BASE_DIR))
+            if directory.is_relative_to(BASE_DIR)
+            else str(directory)
+            for directory in supplement_dirs
+        ],
+        "supplement_source_counts": supplement_source_counts,
+        "supplement_train_samples": len(train_payloads),
+        "supplement_validation_samples": len(validation_payloads),
+        "supplement_locked_test_samples": len(test_payloads),
+        "supplement_validation_metrics_by_source": (
+            supplement_validation_metrics
+        ),
+        "supplement_locked_test_metrics_by_source": (
+            supplement_locked_test_metrics
+        ),
+        "validation_metrics": classification_metrics(
+            validation_labels, validation_predictions
+        ),
+        "locked_test_metrics": classification_metrics(
+            test_labels, test_predictions
+        ),
+        "supplement_csic_input_overlap_count": 0,
+        "test_partition_used_for_selection": False,
+    }
+    save_artifacts(
+        model,
+        vectorizer,
+        report,
+        output_dir=output_dir,
+        report_filename="candidate_training_report.json",
+    )
+    print(json.dumps(report, indent=2))
+    print(f"Candidate SVM artifacts saved to: {output_dir}")
 
 
 def main():
@@ -210,4 +487,25 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--supplement-dir",
+        type=Path,
+        action="append",
+        dest="supplement_dirs",
+        help="Supplement directory; repeat for v2 and v3",
+    )
+    parser.add_argument("--candidate-output-dir", type=Path)
+    arguments = parser.parse_args()
+
+    if bool(arguments.supplement_dirs) != bool(arguments.candidate_output_dir):
+        parser.error(
+            "--supplement-dir and --candidate-output-dir must be supplied together"
+        )
+    if arguments.supplement_dirs:
+        train_supplement_candidate(
+            arguments.supplement_dirs,
+            arguments.candidate_output_dir,
+        )
+    else:
+        main()

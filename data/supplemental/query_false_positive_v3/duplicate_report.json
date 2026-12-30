@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "seed": 20261230,
+  "within_partition_duplicates": {
+    "svm": [],
+    "distilbert": []
+  },
+  "cross_partition_duplicates": {
+    "svm": {
+      "train::validation": [],
+      "train::locked_test": [],
+      "validation::locked_test": []
+    },
+    "distilbert": {
+      "train::validation": [],
+      "train::locked_test": [],
+      "validation::locked_test": []
+    }
+  },
+  "label_conflicts": [],
+  "resolved_duplicates": [],
+  "problems": []
+}

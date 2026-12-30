@@ -1,0 +1,68 @@
+{
+  "seed": 20261225,
+  "dataset_type": "curated synthetic, paired benign/malicious request scenarios",
+  "label_mapping": {
+    "0": "benign",
+    "1": "malicious"
+  },
+  "split_method": "Template-family grouped split: templates 0-2 train, 3 validation, 4 locked test; all variants and request contexts for a template stay together.",
+  "counts": {
+    "train": {
+      "requests": 720,
+      "scenario_groups": 360,
+      "benign": 360,
+      "malicious": 360
+    },
+    "validation": {
+      "requests": 240,
+      "scenario_groups": 120,
+      "benign": 120,
+      "malicious": 120
+    },
+    "locked_test": {
+      "requests": 240,
+      "scenario_groups": 120,
+      "benign": 120,
+      "malicious": 120
+    }
+  },
+  "unique_svm_inputs": 1200,
+  "unique_distilbert_inputs": 1200,
+  "csic_input_overlap_count": 0,
+  "line_corpus_exact_overlap_count": 0,
+  "status": "superseded_not_valid_for_final_evaluation",
+  "historical_csv_overlap": {
+    "request": "/products?category=electronics",
+    "files": [
+      "transformer/data/runtime_dataset_augmented.csv",
+      "transformer/data/structured_payload_independent_results.csv"
+    ],
+    "action": "Excluded from the v2 supplemental corpus; do not use v1 locked-test metrics."
+  },
+  "targeted_benign_regression_cases": [
+    {
+      "request_id": "QSUP-000641",
+      "scenario_group": "profile_name:sql_injection:4:0",
+      "URL": "/profile?name=John"
+    },
+    {
+      "request_id": "QSUP-000041",
+      "scenario_group": "products_id:sql_injection:4:0",
+      "URL": "/products?id=10"
+    },
+    {
+      "request_id": "QSUP-000341",
+      "scenario_group": "search_q:sql_injection:4:0",
+      "URL": "/search?q=mobile"
+    },
+    {
+      "request_id": "QSUP-000941",
+      "scenario_group": "products_category:sql_injection:4:0",
+      "URL": "/products?category=electronics"
+    }
+  ],
+  "limitations": [
+    "Synthetic labels and values require review against the target application's route contract.",
+    "The locked test measures this curated request distribution, not production prevalence."
+  ]
+}

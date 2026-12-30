@@ -1,0 +1,174 @@
+{
+  "evaluation": {
+    "dataset": "CSIC 2010",
+    "source": "data/csic_database.csv",
+    "positive_class": "malicious",
+    "test_set_construction": "Intersection of the saved SVM test payload groups and DistilBERT test request-text groups; additionally excludes payloads present in DistilBERT train or validation rows.",
+    "seed": 42,
+    "request_decision": "HTTP 403 means blocked/malicious; any other status means not blocked/benign for the WAF decision metric.",
+    "zero_denominator_convention": "Metric set to 0.0",
+    "block_threshold_applied": 5,
+    "ml_score": 5
+  },
+  "split_and_leakage_checks": {
+    "svm_unique_payload_label_pairs": 23759,
+    "svm_train_pairs": 19002,
+    "svm_test_pairs": 4757,
+    "svm_train_payload_groups": 18983,
+    "svm_test_payload_groups": 4748,
+    "distilbert_unique_text_label_pairs": 25077,
+    "distilbert_train_pairs": 15045,
+    "distilbert_validation_pairs": 5016,
+    "distilbert_test_pairs": 5016,
+    "distilbert_train_validation_text_groups": 20061,
+    "distilbert_train_validation_payload_groups": 19024,
+    "common_test_requests": 1088,
+    "common_test_unique_payloads": 1027,
+    "common_test_unique_transformer_texts": 1027,
+    "common_test_benign": 436,
+    "common_test_malicious": 652
+  },
+  "component_results": {
+    "rule_engine": {
+      "n": 1088,
+      "benign": 436,
+      "malicious": 652,
+      "TP": 183,
+      "TN": 436,
+      "FP": 0,
+      "FN": 469,
+      "accuracy": 0.5689338235294118,
+      "precision": 1.0,
+      "recall": 0.28067484662576686,
+      "f1": 0.43832335329341315,
+      "false_positive_rate": 0.0,
+      "confusion_matrix_actual_rows_predicted_columns": [
+        [
+          436,
+          0
+        ],
+        [
+          469,
+          183
+        ]
+      ]
+    },
+    "linear_svm": {
+      "n": 1088,
+      "benign": 436,
+      "malicious": 652,
+      "TP": 640,
+      "TN": 436,
+      "FP": 0,
+      "FN": 12,
+      "accuracy": 0.9889705882352942,
+      "precision": 1.0,
+      "recall": 0.9815950920245399,
+      "f1": 0.9907120743034055,
+      "false_positive_rate": 0.0,
+      "confusion_matrix_actual_rows_predicted_columns": [
+        [
+          436,
+          0
+        ],
+        [
+          12,
+          640
+        ]
+      ]
+    },
+    "distilbert_standalone": {
+      "n": 1088,
+      "benign": 436,
+      "malicious": 652,
+      "TP": 625,
+      "TN": 433,
+      "FP": 3,
+      "FN": 27,
+      "accuracy": 0.9724264705882353,
+      "precision": 0.9952229299363057,
+      "recall": 0.9585889570552147,
+      "f1": 0.9765625,
+      "false_positive_rate": 0.006880733944954129,
+      "confusion_matrix_actual_rows_predicted_columns": [
+        [
+          433,
+          3
+        ],
+        [
+          27,
+          625
+        ]
+      ]
+    },
+    "complete_hybrid_final_http_403_decision": {
+      "n": 1088,
+      "benign": 436,
+      "malicious": 652,
+      "TP": 640,
+      "TN": 436,
+      "FP": 0,
+      "FN": 12,
+      "accuracy": 0.9889705882352942,
+      "precision": 1.0,
+      "recall": 0.9815950920245399,
+      "f1": 0.9907120743034055,
+      "false_positive_rate": 0.0,
+      "confusion_matrix_actual_rows_predicted_columns": [
+        [
+          436,
+          0
+        ],
+        [
+          12,
+          640
+        ]
+      ]
+    }
+  },
+  "selective_distilbert": {
+    "rule_engine_requests": 1088,
+    "svm_predict_function_calls": 1088,
+    "svm_classifier_inferences_nonempty_input": 1088,
+    "selective_distilbert_invocations": 457,
+    "selective_distilbert_invocation_percent": 42.00367647058823,
+    "standalone_distilbert_component_predictions": 1088,
+    "selective_distilbert_prediction_counts": {
+      "1": 439,
+      "0": 18
+    },
+    "hybrid_final_outcomes_for_selective_calls": {
+      "blocked": 457
+    }
+  },
+  "latency": {
+    "method": "time.perf_counter around Flask test_client.open for each request; includes in-process WAF pipeline and response, excludes model loading and explicit synthetic warm-up.",
+    "device": "mps",
+    "n_requests": 1088,
+    "mean_ms": 202.5394952279418,
+    "median_ms": 194.0712084997358,
+    "min_ms": 188.475875002041,
+    "max_ms": 303.2742079994932,
+    "p95_ms_linear_interpolation": 223.6492834505043
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "macOS-26.2-arm64-arm-64bit",
+    "processor": "arm",
+    "torch": "2.15.0",
+    "transformers": "5.27.0",
+    "scikit_learn": "1.7.2",
+    "device": "mps"
+  },
+  "validation": {
+    "all_predictions_generated_by_actual_waf_pipeline": true,
+    "hybrid_prediction_source": "Flask response status == 403",
+    "component_standalone_distilbert_is_separate_from_hybrid": true,
+    "feature_extraction_matches_training_helpers_for_every_request": true,
+    "confusion_matrix_totals_match_sample_count": true,
+    "persistent_waf_log_modified": false,
+    "retrained_models": false,
+    "configuration_change_preceded_evaluation": true,
+    "model_artifacts_modified": false
+  }
+}

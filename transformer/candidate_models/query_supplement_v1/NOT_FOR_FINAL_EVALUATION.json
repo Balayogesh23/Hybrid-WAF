@@ -1,0 +1,7 @@
+{
+  "status": "superseded_not_valid_for_final_evaluation",
+  "reason": "The v1 locked set contained an exact request present in existing historical CSV datasets.",
+  "overlapping_request": "/products?category=electronics",
+  "replacement_version": "query_supplement_v2",
+  "active_model_artifacts_modified": false
+}
